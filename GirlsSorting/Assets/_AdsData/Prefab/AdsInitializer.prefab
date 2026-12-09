@@ -1,0 +1,287 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &572206330406447235
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 572206330406447247}
+  - component: {fileID: 572206330406447244}
+  - component: {fileID: 572206330406447245}
+  - component: {fileID: 1174338012298426619}
+  - component: {fileID: 5141158723922999509}
+  - component: {fileID: 572206330406447234}
+  - component: {fileID: 273830466}
+  - component: {fileID: 6681168496007201752}
+  - component: {fileID: 3615619050840634476}
+  - component: {fileID: 1195307790493170758}
+  - component: {fileID: 7061000560578572318}
+  - component: {fileID: 139627955812945437}
+  - component: {fileID: 1115261265255231319}
+  m_Layer: 0
+  m_Name: AdsInitializer
+  m_TagString: UI
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &572206330406447247
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &572206330406447244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19268e4ffbdff4dcba6cd9fbca2d477e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isSmartBanner: 0
+  isAdaptiveBanner: 0
+  showBannerOnIntialization: 1
+  shouldHaveBannerBg: 0
+  bannerPosition: 1
+  NativeBannerPos: 1
+  AdmobInterstitialBackFillToInter: 0
+  shouldResetIntersititialTimeOnReward: 0
+  MaxInterstitialBackFill: 1
+  AdmobRewardedBackFillToReward: 0
+  AdmobInterstitialBackFillToReward: 0
+  loadAndShowRewardSystem: 0
+  callAdmobOnly: 0
+  dontDestroyOnLoad: 1
+  isSdkInitialized: 0
+  mRecRetryAttempt: 0
+  interstitialRetryAttempt: 0
+  iapInstance: {fileID: 0}
+  adaptersUsed:
+  - BidMachine
+  - BIGO Ads
+  - DT Exchange
+  - Facebook
+  - Google AdMob
+  - InMobi
+  - Liftoff Monetize
+  - Mintegral
+  - Pangle
+  - Unity Ads
+  - Yandex
+--- !u!114 &572206330406447245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7961c07c8c12c486c811977184bbd050, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  remote_Data: []
+  OnFirebaseInitialized:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 572206330406447245}
+        m_TargetAssemblyTypeName: FinzAnalysisManager, Assembly-CSharp
+        m_MethodName: FetchFireBase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 572206330406447244}
+        m_TargetAssemblyTypeName: AdController, Assembly-CSharp
+        m_MethodName: StartAdController
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnRemoteConfigInitialized:
+    m_PersistentCalls:
+      m_Calls: []
+  sendAnalytics: 1
+--- !u!114 &1174338012298426619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47cb38c92da944ee5b16b70c4c2c5ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5141158723922999509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acd6388a6c98847ac9c63ff2777d8e4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lowMemoryLimit: 2048
+--- !u!114 &572206330406447234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d7563242956437795f73e0ce58c234, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &273830466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab727d797ba2c4d89818d7e448e6fb70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  showShowOpenAdOnOpen: 1
+  skipOpenAdOnFirstSession: 1
+  showOpenAdOnResume: 1
+  addType: 2
+  callStyle: 1
+  postAdCooldownSeconds: 3
+--- !u!114 &6681168496007201752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13787389e182544a0983fa8c9c9857a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  for1minutes: 1
+  for2minutes: 1
+  for3minutes: 1
+  for4minutes: 1
+  for5minutes: 1
+  for10minutes: 1
+  for15inutes: 1
+  for20inutes: 1
+  currentMinutes: 0
+--- !u!114 &3615619050840634476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2228bb5127534c01a8ae6d61441d8dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  appId: 
+  isSdkInitialized: 0
+--- !u!114 &1195307790493170758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1bdfe18f80f544a0a1cf95de2475b7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7061000560578572318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dcd36593aa5e49dbb34364c2cd38196, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shouldUpdateTimeDelay: 0
+  timeDelayKey: 
+--- !u!114 &139627955812945437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85d854211033f4702931368370ab7531, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1115261265255231319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572206330406447235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9af893011ce8423596c318350c64488, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FinzCustomEventsManager
+  revenueThresholds:
+  - 0.1
+  - 0.05
+  adCountMilestones:
+  - adCount: 10
+    eventName: TenAdsShown
+  - adCount: 14
+    eventName: FourteenAdsShown
+  - adCount: 15
+    eventName: FifteenAdsShown
+  - adCount: 18
+    eventName: EighteenAdsShown
+  - adCount: 20
+    eventName: TwentyAdsShown
+  - adCount: 22
+    eventName: TwentyTwoAdsShown

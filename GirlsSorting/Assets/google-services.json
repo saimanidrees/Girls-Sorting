@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "335166991793",
+    "project_id": "fir-puz-girlssorting",
+    "storage_bucket": "fir-puz-girlssorting.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:335166991793:android:869b9b981f74a79d0f6190",
+        "android_client_info": {
+          "package_name": "com.gps.girlssorting"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCV6wWO0M5fCi8ibznrtZvPUgQFXvP8Mt4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

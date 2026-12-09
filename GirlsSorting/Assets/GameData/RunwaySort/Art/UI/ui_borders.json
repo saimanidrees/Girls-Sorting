@@ -1,0 +1,182 @@
+{
+ "toast_panel": [
+  100,
+  100,
+  100,
+  100
+ ],
+ "toast_attention": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "hud_level_plate": [
+  70,
+  0,
+  70,
+  0
+ ],
+ "hud_pill_dark": [
+  59,
+  0,
+  59,
+  0
+ ],
+ "progress_track": [
+  35,
+  0,
+  35,
+  0
+ ],
+ "booster_label": [
+  48,
+  0,
+  48,
+  0
+ ],
+ "badge_red": [
+  24,
+  0,
+  24,
+  0
+ ],
+ "panel_cream": [
+  230,
+  230,
+  230,
+  230
+ ],
+ "row_plate": [
+  122,
+  0,
+  122,
+  0
+ ],
+ "dropdown": [
+  72,
+  0,
+  160,
+  0
+ ],
+ "button_purple": [
+  174,
+  0,
+  174,
+  0
+ ],
+ "card_tile": [
+  63,
+  63,
+  63,
+  63
+ ],
+ "card_nameplate": [
+  52,
+  0,
+  52,
+  0
+ ],
+ "loading_track": [
+  95,
+  0,
+  95,
+  0
+ ],
+ "loading_fill": [
+  68,
+  0,
+  68,
+  0
+ ],
+ "tip_pill": [
+  96,
+  0,
+  96,
+  0
+ ],
+ "shoot_pill_purple": [
+  132,
+  0,
+  132,
+  0
+ ],
+ "shoot_pill_reward": [
+  128,
+  0,
+  128,
+  0
+ ],
+ "shoot_strip": [
+  64,
+  0,
+  64,
+  0
+ ],
+ "button_green": [
+  174,
+  0,
+  181,
+  0
+ ],
+ "button_pink": [
+  174,
+  0,
+  174,
+  0
+ ],
+ "panel_lookbook": [
+  192,
+  192,
+  192,
+  192
+ ],
+ "shoot_masthead": [
+  66,
+  0,
+  66,
+  0
+ ],
+ "shoot_plaque": [
+  176,
+  0,
+  199,
+  0
+ ],
+ "popup_frame": [
+  205,
+  205,
+  205,
+  205
+ ],
+ "button_purple2": [
+  134,
+  0,
+  134,
+  0
+ ],
+ "button_green2": [
+  137,
+  0,
+  137,
+  0
+ ],
+ "progress_track2": [
+  84,
+  0,
+  84,
+  0
+ ],
+ "progress_fill2": [
+  54,
+  0,
+  54,
+  0
+ ],
+ "price_pill": [
+  42,
+  0,
+  42,
+  0
+ ]
+}

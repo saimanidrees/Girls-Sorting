@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bcd340230cbc489a90d214c2186b64e, type: 3}
+  m_Name: ArtLibrary
+  m_EditorClassIdentifier: 
+  white: {fileID: 21300000, guid: a6250a580e75446c48246a2b851627d6, type: 3}
+  softCircle: {fileID: 21300000, guid: fed46af7defb74053a3ddc0ce5294419, type: 3}
+  sparkle: {fileID: 21300000, guid: 004587a47e95446f2bff77af9d56a571, type: 3}
+  circle: {fileID: 21300000, guid: 422ddd4777fd64520850b23f9794ffd7, type: 3}
+  ring: {fileID: 21300000, guid: 5197e2e41853d4b05bf31c2210c497ff, type: 3}
+  roundRect: {fileID: 21300000, guid: 46da05736ac144161a356f1f5eabbf38, type: 3}
+  roundRectOutline: {fileID: 21300000, guid: 85abbd902844b4d3f881608705412c4e, type: 3}
+  softShadow: {fileID: 21300000, guid: 4d4b4c13ac47147ad9cfa5fd37c1fc77, type: 3}
+  glowRect: {fileID: 21300000, guid: 6c42d7925432e434081d5c2ca5d8974c, type: 3}
+  backdrop: {fileID: 21300000, guid: 1210040a03a6449959787c869783bb72, type: 3}
+  vignette: {fileID: 21300000, guid: 51a3648ce46be4522aac16defd5e3a12, type: 3}
+  spotlight: {fileID: 21300000, guid: 041fe902bd937487d96ed1e8a093f0d9, type: 3}
+  carpet: {fileID: 21300000, guid: 5955850a1d8bf4a77931184937c23825, type: 3}
+  carpetTrim: {fileID: 21300000, guid: 4bd481341bb8045d88c5d0aa70610ce4, type: 3}
+  carpetRoll: {fileID: 21300000, guid: fc18df5ed8ff4490aa5ca7add3fe2beb, type: 3}
+  doorFrame: {fileID: 21300000, guid: f287c6a7ea26f449ab9cb8c7218bf71f, type: 3}
+  doorPanel: {fileID: 21300000, guid: 384e0c78bcd7c4b77b2fe786b2d2a9cb, type: 3}
+  doorLight: {fileID: 21300000, guid: 1b4a65fcb54914e36944c3087c354aba, type: 3}
+  ropePost: {fileID: 21300000, guid: 5b2684a9d670f4251b6a5f218d9d5143, type: 3}
+  ropeSwag: {fileID: 21300000, guid: 8085d9850083b4bd1b4ff71c03434e41, type: 3}
+  badge: {fileID: 21300000, guid: 87edca3d4bed840d6a181e2951253c43, type: 3}
+  pointer: {fileID: 21300000, guid: 8fbfdcaba5fbe4fbcb105bba8163e409, type: 3}
+  iconUndo: {fileID: 21300000, guid: 38f62ff95425f4846837773dae072d81, type: 3}
+  iconHint: {fileID: 21300000, guid: 3d373b6c115f54302b9490bc3b77942a, type: 3}
+  iconRamp: {fileID: 21300000, guid: 0fbcd46cc8b29435c90b30bddc9a3e00, type: 3}
+  iconGear: {fileID: 21300000, guid: aa4c83186b85c4a59a317d8e52f3991a, type: 3}
+  iconRestart: {fileID: 21300000, guid: 0320671b642c1407a8bfb7cb5821ad1a, type: 3}
+  iconCoin: {fileID: 21300000, guid: 0e33966ae7b9a48b9b1ce199c5a9a6a7, type: 3}
+  iconCamera: {fileID: 21300000, guid: d85e08f1039214a1388db7fd98723bae, type: 3}
+  iconFlame: {fileID: 21300000, guid: 5d65c6d8a8c40456ea312a8b2206d77b, type: 3}
+  iconLock: {fileID: 21300000, guid: d0c0b988bf1d94aaa812696f3e3c8073, type: 3}
+  iconHanger: {fileID: 21300000, guid: 1a1819ba0479e46aaa992152136304dd, type: 3}
+  iconClose: {fileID: 21300000, guid: cacbfda255e0e48aeaecc51bdea74ff3, type: 3}
+  iconBook: {fileID: 21300000, guid: 131ad30e616b0409188a71bae6c8f920, type: 3}
+  iconStar: {fileID: 21300000, guid: 7433d4a728b1744238c4968297555de1, type: 3}
+  iconSound: {fileID: 21300000, guid: c1b96e641060340b299067d8e137dd9f, type: 3}
+  spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  additiveSpriteMaterial: {fileID: 2100000, guid: bf25aa1ff3e3649ebb0e253ca240c3ed, type: 2}

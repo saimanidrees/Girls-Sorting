@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac91c8f5bc45d4a8384aa4ee5bc613b2, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: 
+  worldWidth: 10.8
+  topInset: 3
+  bottomInset: 2.6
+  sideMargin: 0.2
+  tutorialCaptionInset: 1.25
+  maxPitch: 2.35
+  rampWidthRatio: 0.86
+  modelWidthRatio: 1.1
+  preferredSpacing: 0.72
+  minSpacing: 0.42
+  moveDuration: 0.24
+  moveStagger: 0.035
+  returnDuration: 0.2
+  dragLift: 0.55
+  dragScale: 1.1
+  dragThreshold: 0.18
+  celebrateDuration: 0.45
+  walkoutDuration: 0.5
+  rampSlideDuration: 0.32
+  baseReward: 20
+  rewardPerCollection: 2
+  hardRewardMultiplier: 2
+  superHardRewardMultiplier: 3
+  streakBonusPercent: 10
+  maxStreakBonusPercent: 50
+  flawlessBonus: 20
+  legendaryBonus: 10
+  hintPrice: 60
+  extraRampPrice: 120
+  startingHints: 3
+  startingExtraRamps: 1
+  undoUnlockLevel: 5
+  hintUnlockLevel: 9
+  extraRampUnlockLevel: 7
+  hintSolverNodes: 20000
+  undoHistory: 64
+  privacyPolicyUrl: 
+  termsOfServiceUrl: 

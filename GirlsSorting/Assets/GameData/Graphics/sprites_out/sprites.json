@@ -1,0 +1,960 @@
+{
+ "canvas": [
+  500,
+  680
+ ],
+ "pivot_px": [
+  250,
+  12
+ ],
+ "pivot_normalized": [
+  0.5,
+  0.01765
+ ],
+ "pixels_per_unit_suggestion": 100,
+ "sprites": [
+  {
+   "file": "gameplay/ruby_celebrate.png",
+   "character": "ruby",
+   "pose": "celebrate",
+   "figure_size": [
+    302,
+    636
+   ],
+   "figure_rect_in_canvas": [
+    84,
+    32,
+    386,
+    668
+   ],
+   "source_sheet": "1189b0ce",
+   "source_rect": [
+    696,
+    657,
+    998,
+    1293
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/ruby_idle.png",
+   "character": "ruby",
+   "pose": "idle",
+   "figure_size": [
+    275,
+    604
+   ],
+   "figure_rect_in_canvas": [
+    109,
+    64,
+    384,
+    668
+   ],
+   "source_sheet": "1189b0ce",
+   "source_rect": [
+    187,
+    8,
+    462,
+    612
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/ruby_drag.png",
+   "character": "ruby",
+   "pose": "drag",
+   "figure_size": [
+    384,
+    614
+   ],
+   "figure_rect_in_canvas": [
+    101,
+    54,
+    485,
+    668
+   ],
+   "source_sheet": "1189b0ce",
+   "source_rect": [
+    687,
+    6,
+    1071,
+    620
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/ruby_walkout.png",
+   "character": "ruby",
+   "pose": "walkout",
+   "figure_size": [
+    265,
+    640
+   ],
+   "figure_rect_in_canvas": [
+    120,
+    28,
+    385,
+    668
+   ],
+   "source_sheet": "1189b0ce",
+   "source_rect": [
+    199,
+    658,
+    464,
+    1298
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/amber_celebrate.png",
+   "character": "amber",
+   "pose": "celebrate",
+   "figure_size": [
+    311,
+    639
+   ],
+   "figure_rect_in_canvas": [
+    78,
+    29,
+    389,
+    668
+   ],
+   "source_sheet": "820c2e4c",
+   "source_rect": [
+    694,
+    654,
+    1005,
+    1293
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/amber_drag.png",
+   "character": "amber",
+   "pose": "drag",
+   "figure_size": [
+    380,
+    615
+   ],
+   "figure_rect_in_canvas": [
+    91,
+    53,
+    471,
+    668
+   ],
+   "source_sheet": "820c2e4c",
+   "source_rect": [
+    676,
+    9,
+    1056,
+    624
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/amber_walkout.png",
+   "character": "amber",
+   "pose": "walkout",
+   "figure_size": [
+    274,
+    645
+   ],
+   "figure_rect_in_canvas": [
+    116,
+    23,
+    390,
+    668
+   ],
+   "source_sheet": "820c2e4c",
+   "source_rect": [
+    190,
+    656,
+    464,
+    1301
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/amber_idle.png",
+   "character": "amber",
+   "pose": "idle",
+   "figure_size": [
+    277,
+    608
+   ],
+   "figure_rect_in_canvas": [
+    94,
+    60,
+    371,
+    668
+   ],
+   "source_sheet": "820c2e4c",
+   "source_rect": [
+    179,
+    4,
+    456,
+    612
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/goldie_celebrate.png",
+   "character": "goldie",
+   "pose": "celebrate",
+   "figure_size": [
+    296,
+    645
+   ],
+   "figure_rect_in_canvas": [
+    82,
+    23,
+    378,
+    668
+   ],
+   "source_sheet": "c2a2927e",
+   "source_rect": [
+    677,
+    646,
+    973,
+    1291
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/goldie_drag.png",
+   "character": "goldie",
+   "pose": "drag",
+   "figure_size": [
+    364,
+    623
+   ],
+   "figure_rect_in_canvas": [
+    91,
+    45,
+    455,
+    668
+   ],
+   "source_sheet": "c2a2927e",
+   "source_rect": [
+    671,
+    0,
+    1035,
+    623
+   ],
+   "clipped_at_sheet_top": true
+  },
+  {
+   "file": "gameplay/goldie_walkout.png",
+   "character": "goldie",
+   "pose": "walkout",
+   "figure_size": [
+    250,
+    650
+   ],
+   "figure_rect_in_canvas": [
+    133,
+    18,
+    383,
+    668
+   ],
+   "source_sheet": "c2a2927e",
+   "source_rect": [
+    180,
+    647,
+    430,
+    1297
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/goldie_idle.png",
+   "character": "goldie",
+   "pose": "idle",
+   "figure_size": [
+    233,
+    614
+   ],
+   "figure_rect_in_canvas": [
+    128,
+    54,
+    361,
+    668
+   ],
+   "source_sheet": "c2a2927e",
+   "source_rect": [
+    185,
+    2,
+    418,
+    616
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/jade_celebrate.png",
+   "character": "jade",
+   "pose": "celebrate",
+   "figure_size": [
+    310,
+    633
+   ],
+   "figure_rect_in_canvas": [
+    85,
+    35,
+    395,
+    668
+   ],
+   "source_sheet": "4a2f5090",
+   "source_rect": [
+    676,
+    657,
+    986,
+    1290
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/jade_drag.png",
+   "character": "jade",
+   "pose": "drag",
+   "figure_size": [
+    392,
+    620
+   ],
+   "figure_rect_in_canvas": [
+    91,
+    48,
+    483,
+    668
+   ],
+   "source_sheet": "4a2f5090",
+   "source_rect": [
+    660,
+    10,
+    1052,
+    630
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/jade_walkout.png",
+   "character": "jade",
+   "pose": "walkout",
+   "figure_size": [
+    253,
+    642
+   ],
+   "figure_rect_in_canvas": [
+    125,
+    26,
+    378,
+    668
+   ],
+   "source_sheet": "4a2f5090",
+   "source_rect": [
+    188,
+    657,
+    441,
+    1299
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/jade_idle.png",
+   "character": "jade",
+   "pose": "idle",
+   "figure_size": [
+    291,
+    614
+   ],
+   "figure_rect_in_canvas": [
+    100,
+    54,
+    391,
+    668
+   ],
+   "source_sheet": "4a2f5090",
+   "source_rect": [
+    161,
+    7,
+    452,
+    621
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/sky_celebrate.png",
+   "character": "sky",
+   "pose": "celebrate",
+   "figure_size": [
+    312,
+    639
+   ],
+   "figure_rect_in_canvas": [
+    90,
+    29,
+    402,
+    668
+   ],
+   "source_sheet": "1e0d4595",
+   "source_rect": [
+    696,
+    658,
+    1008,
+    1297
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/sky_idle.png",
+   "character": "sky",
+   "pose": "idle",
+   "figure_size": [
+    294,
+    619
+   ],
+   "figure_rect_in_canvas": [
+    101,
+    49,
+    395,
+    668
+   ],
+   "source_sheet": "1e0d4595",
+   "source_rect": [
+    168,
+    4,
+    462,
+    623
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/sky_drag.png",
+   "character": "sky",
+   "pose": "drag",
+   "figure_size": [
+    382,
+    631
+   ],
+   "figure_rect_in_canvas": [
+    86,
+    37,
+    468,
+    668
+   ],
+   "source_sheet": "1e0d4595",
+   "source_rect": [
+    679,
+    3,
+    1061,
+    634
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/sky_walkout.png",
+   "character": "sky",
+   "pose": "walkout",
+   "figure_size": [
+    271,
+    642
+   ],
+   "figure_rect_in_canvas": [
+    112,
+    26,
+    383,
+    668
+   ],
+   "source_sheet": "1e0d4595",
+   "source_rect": [
+    166,
+    658,
+    437,
+    1300
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/sapphire_celebrate.png",
+   "character": "sapphire",
+   "pose": "celebrate",
+   "figure_size": [
+    325,
+    643
+   ],
+   "figure_rect_in_canvas": [
+    77,
+    25,
+    402,
+    668
+   ],
+   "source_sheet": "7cf217e4",
+   "source_rect": [
+    676,
+    648,
+    1001,
+    1291
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/sapphire_drag.png",
+   "character": "sapphire",
+   "pose": "drag",
+   "figure_size": [
+    395,
+    618
+   ],
+   "figure_rect_in_canvas": [
+    91,
+    50,
+    486,
+    668
+   ],
+   "source_sheet": "7cf217e4",
+   "source_rect": [
+    669,
+    4,
+    1064,
+    622
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/sapphire_walkout.png",
+   "character": "sapphire",
+   "pose": "walkout",
+   "figure_size": [
+    273,
+    655
+   ],
+   "figure_rect_in_canvas": [
+    122,
+    13,
+    395,
+    668
+   ],
+   "source_sheet": "7cf217e4",
+   "source_rect": [
+    188,
+    644,
+    461,
+    1299
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/sapphire_idle.png",
+   "character": "sapphire",
+   "pose": "idle",
+   "figure_size": [
+    285,
+    606
+   ],
+   "figure_rect_in_canvas": [
+    103,
+    62,
+    388,
+    668
+   ],
+   "source_sheet": "7cf217e4",
+   "source_rect": [
+    171,
+    4,
+    456,
+    610
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/violet_celebrate.png",
+   "character": "violet",
+   "pose": "celebrate",
+   "figure_size": [
+    313,
+    641
+   ],
+   "figure_rect_in_canvas": [
+    89,
+    27,
+    402,
+    668
+   ],
+   "source_sheet": "e57850d7",
+   "source_rect": [
+    680,
+    658,
+    993,
+    1299
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/violet_drag.png",
+   "character": "violet",
+   "pose": "drag",
+   "figure_size": [
+    390,
+    613
+   ],
+   "figure_rect_in_canvas": [
+    86,
+    55,
+    476,
+    668
+   ],
+   "source_sheet": "e57850d7",
+   "source_rect": [
+    664,
+    11,
+    1054,
+    624
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/violet_idle.png",
+   "character": "violet",
+   "pose": "idle",
+   "figure_size": [
+    283,
+    616
+   ],
+   "figure_rect_in_canvas": [
+    107,
+    52,
+    390,
+    668
+   ],
+   "source_sheet": "e57850d7",
+   "source_rect": [
+    147,
+    8,
+    430,
+    624
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/violet_walkout.png",
+   "character": "violet",
+   "pose": "walkout",
+   "figure_size": [
+    269,
+    643
+   ],
+   "figure_rect_in_canvas": [
+    116,
+    25,
+    385,
+    668
+   ],
+   "source_sheet": "e57850d7",
+   "source_rect": [
+    175,
+    657,
+    444,
+    1300
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/lilac_celebrate.png",
+   "character": "lilac",
+   "pose": "celebrate",
+   "figure_size": [
+    310,
+    630
+   ],
+   "figure_rect_in_canvas": [
+    88,
+    38,
+    398,
+    668
+   ],
+   "source_sheet": "7a461d02",
+   "source_rect": [
+    676,
+    659,
+    986,
+    1289
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/lilac_drag.png",
+   "character": "lilac",
+   "pose": "drag",
+   "figure_size": [
+    385,
+    607
+   ],
+   "figure_rect_in_canvas": [
+    93,
+    61,
+    478,
+    668
+   ],
+   "source_sheet": "7a461d02",
+   "source_rect": [
+    668,
+    13,
+    1053,
+    620
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/lilac_idle.png",
+   "character": "lilac",
+   "pose": "idle",
+   "figure_size": [
+    274,
+    599
+   ],
+   "figure_rect_in_canvas": [
+    113,
+    69,
+    387,
+    668
+   ],
+   "source_sheet": "7a461d02",
+   "source_rect": [
+    189,
+    12,
+    463,
+    611
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/lilac_walkout.png",
+   "character": "lilac",
+   "pose": "walkout",
+   "figure_size": [
+    263,
+    640
+   ],
+   "figure_rect_in_canvas": [
+    124,
+    28,
+    387,
+    668
+   ],
+   "source_sheet": "7a461d02",
+   "source_rect": [
+    193,
+    656,
+    456,
+    1296
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/rosa_celebrate.png",
+   "character": "rosa",
+   "pose": "celebrate",
+   "figure_size": [
+    306,
+    641
+   ],
+   "figure_rect_in_canvas": [
+    83,
+    27,
+    389,
+    668
+   ],
+   "source_sheet": "3d3bf2ed",
+   "source_rect": [
+    696,
+    655,
+    1002,
+    1296
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/rosa_drag.png",
+   "character": "rosa",
+   "pose": "drag",
+   "figure_size": [
+    390,
+    616
+   ],
+   "figure_rect_in_canvas": [
+    98,
+    52,
+    488,
+    668
+   ],
+   "source_sheet": "3d3bf2ed",
+   "source_rect": [
+    681,
+    8,
+    1071,
+    624
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/rosa_idle.png",
+   "character": "rosa",
+   "pose": "idle",
+   "figure_size": [
+    285,
+    606
+   ],
+   "figure_rect_in_canvas": [
+    97,
+    62,
+    382,
+    668
+   ],
+   "source_sheet": "3d3bf2ed",
+   "source_rect": [
+    176,
+    9,
+    461,
+    615
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/rosa_walkout.png",
+   "character": "rosa",
+   "pose": "walkout",
+   "figure_size": [
+    267,
+    642
+   ],
+   "figure_rect_in_canvas": [
+    122,
+    26,
+    389,
+    668
+   ],
+   "source_sheet": "3d3bf2ed",
+   "source_rect": [
+    199,
+    658,
+    466,
+    1300
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "extras_ending/goldie_caped_celebrate.png",
+   "character": "goldie_caped",
+   "pose": "celebrate",
+   "figure_size": [
+    388,
+    644
+   ],
+   "figure_rect_in_canvas": [
+    51,
+    24,
+    439,
+    668
+   ],
+   "source_sheet": "fa3ae06e",
+   "source_rect": [
+    661,
+    648,
+    1049,
+    1292
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "extras_ending/goldie_caped_drag.png",
+   "character": "goldie_caped",
+   "pose": "drag",
+   "figure_size": [
+    411,
+    614
+   ],
+   "figure_rect_in_canvas": [
+    61,
+    54,
+    472,
+    668
+   ],
+   "source_sheet": "fa3ae06e",
+   "source_rect": [
+    638,
+    7,
+    1049,
+    621
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "extras_ending/goldie_caped_idle.png",
+   "character": "goldie_caped",
+   "pose": "idle",
+   "figure_size": [
+    363,
+    607
+   ],
+   "figure_rect_in_canvas": [
+    72,
+    61,
+    435,
+    668
+   ],
+   "source_sheet": "fa3ae06e",
+   "source_rect": [
+    130,
+    6,
+    493,
+    613
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "extras_ending/goldie_caped_walkout.png",
+   "character": "goldie_caped",
+   "pose": "walkout",
+   "figure_size": [
+    335,
+    646
+   ],
+   "figure_rect_in_canvas": [
+    88,
+    22,
+    423,
+    668
+   ],
+   "source_sheet": "fa3ae06e",
+   "source_rect": [
+    163,
+    652,
+    498,
+    1298
+   ],
+   "clipped_at_sheet_top": false
+  },
+  {
+   "file": "gameplay/covered_idle.png",
+   "character": "covered",
+   "pose": "idle",
+   "figure_size": [
+    207,
+    610
+   ],
+   "figure_rect_in_canvas": [
+    147,
+    58,
+    354,
+    668
+   ],
+   "source_sheet": "76b8d497",
+   "source_rect": [
+    365,
+    7,
+    806,
+    1305
+   ],
+   "clipped_at_sheet_top": false
+  }
+ ]
+}

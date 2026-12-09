@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e8eb9e04bcc435ab5698798db2cb70, type: 3}
+  m_Name: DressPalette
+  m_EditorClassIdentifier: 
+  stars:
+  - color: 1
+    starName: Ruby
+    dress: {r: 0.8784314, g: 0.14901961, b: 0.1764706, a: 1}
+    carpet: {r: 0.9538039, g: 0.67662746, b: 0.6870588, a: 1}
+    idle: {fileID: 21300000, guid: 9c435531651aa456f9559ed6159e710c, type: 3}
+    drag: {fileID: 21300000, guid: 56c5edb6a8d794f3fab4ee8aa128d19e, type: 3}
+    walkout: {fileID: 21300000, guid: f1922aacbe0674ed8b22e33d1b41ea1e, type: 3}
+    celebrate: {fileID: 21300000, guid: df48de50275e447f38945b0bc047ac8a, type: 3}
+    endingIdle: {fileID: 21300000, guid: 665e70f491a06465da6edf73cae72fae, type: 3}
+    endingDrag: {fileID: 21300000, guid: 3c47f3a503fd44239932adccbca9daa6, type: 3}
+    endingCelebrate: {fileID: 21300000, guid: e4346d7a8cdc34d068b9b45f3ea85028, type: 3}
+  - color: 2
+    starName: Amber
+    dress: {r: 0.9607843, g: 0.5254902, b: 0.12156863, a: 1}
+    carpet: {r: 0.98509806, g: 0.8196863, b: 0.6661961, a: 1}
+    idle: {fileID: 21300000, guid: 60199ad3e67f54dd9a6e62277877a816, type: 3}
+    drag: {fileID: 21300000, guid: 14739085ff43c4520b15c845aa8578f2, type: 3}
+    walkout: {fileID: 21300000, guid: 732f2f66334074165ad353f858f988c5, type: 3}
+    celebrate: {fileID: 21300000, guid: 968ba48dda188416d9def16b8e005927, type: 3}
+    endingIdle: {fileID: 21300000, guid: d992c0ac84cc540569106c73445e4c55, type: 3}
+    endingDrag: {fileID: 21300000, guid: f68439d80bebd4086a6fbe3d9672fa0e, type: 3}
+    endingCelebrate: {fileID: 21300000, guid: 5cf404607469646aaa9cca3580a71ba5, type: 3}
+  - color: 3
+    starName: Goldie
+    dress: {r: 1, g: 0.83137256, b: 0.22745098, a: 1}
+    carpet: {r: 1, g: 0.93592155, b: 0.7064314, a: 1}
+    idle: {fileID: 21300000, guid: 285b2b35af32a4c6d81fc4c67be445d5, type: 3}
+    drag: {fileID: 21300000, guid: 574a08cfd31ed475788890757c94e814, type: 3}
+    walkout: {fileID: 21300000, guid: f0f6374da7a0d4a0ea8c9576456c81e7, type: 3}
+    celebrate: {fileID: 21300000, guid: 51e2c831c791741799711404a256793a, type: 3}
+    endingIdle: {fileID: 21300000, guid: c20a732af83af4ffe8896ae6a31c743b, type: 3}
+    endingDrag: {fileID: 21300000, guid: 1c49e309d8217447b87eed3cfc3b666a, type: 3}
+    endingCelebrate: {fileID: 21300000, guid: 6290a1aa131cb4f85a31e32d3cb40608, type: 3}
+  - color: 4
+    starName: Jade
+    dress: {r: 0.12156863, g: 0.6392157, b: 0.3529412, a: 1}
+    carpet: {r: 0.6661961, g: 0.862902, b: 0.75411767, a: 1}
+    idle: {fileID: 21300000, guid: 5ffbf1aa83e364d9dbcbc339627c418c, type: 3}
+    drag: {fileID: 21300000, guid: fbb3e1786a8334260b889dda0be0b49e, type: 3}
+    walkout: {fileID: 21300000, guid: 6e644417fd3f94797bde471e31b18356, type: 3}
+    celebrate: {fileID: 21300000, guid: 8eeb0ddbbef1846a89439953245e90f3, type: 3}
+    endingIdle: {fileID: 21300000, guid: 4f0283957c0034c38b338a1246550ff5, type: 3}
+    endingDrag: {fileID: 21300000, guid: 47c34912917ec42438ac8a65f430fd0f, type: 3}
+    endingCelebrate: {fileID: 21300000, guid: 62b29058e79f84f3bb995a373e6b9a0c, type: 3}
+  - color: 5
+    starName: Sky
+    dress: {r: 0.3372549, g: 0.83137256, b: 0.96862745, a: 1}
+    carpet: {r: 0.74815685, g: 0.93592155, b: 0.9880784, a: 1}
+    idle: {fileID: 21300000, guid: f199bbbba97254ef3ac5ccb1b6cca336, type: 3}
+    drag: {fileID: 21300000, guid: 77c609149c2ba434aafa811b7d89835a, type: 3}
+    walkout: {fileID: 21300000, guid: c63313597ee544003bef715028ab38fd, type: 3}
+    celebrate: {fileID: 21300000, guid: 0030c8496b3d942fb98b60829f564e34, type: 3}
+    endingIdle: {fileID: 21300000, guid: 6c45a2bc142b0408cbac05996bf6a413, type: 3}
+    endingDrag: {fileID: 21300000, guid: bf2517de38f35447c8d36d0df236c7e5, type: 3}
+    endingCelebrate: {fileID: 21300000, guid: 986069c79232741bdbf1b266a2a9f1b2, type: 3}
+  - color: 6
+    starName: Sapphire
+    dress: {r: 0.16470589, g: 0.27450982, b: 0.8235294, a: 1}
+    carpet: {r: 0.6825882, g: 0.72431374, b: 0.9329412, a: 1}
+    idle: {fileID: 21300000, guid: 5c69b2f67c7454acfa123cc520d794f6, type: 3}
+    drag: {fileID: 21300000, guid: 6275390b14b294195a4d638e14b3af64, type: 3}
+    walkout: {fileID: 21300000, guid: 1687b4d85c6014d06a33aa5a183889f2, type: 3}
+    celebrate: {fileID: 21300000, guid: 28cca9d09ea4341b8bb8d6449e3af941, type: 3}
+    endingIdle: {fileID: 21300000, guid: bd995c3fadda9462fbaa42ab8d742d9c, type: 3}
+    endingDrag: {fileID: 21300000, guid: b3a267b717ef844248b413f876a40568, type: 3}
+    endingCelebrate: {fileID: 21300000, guid: eb73f1f5b58f04bea9318615d647b788, type: 3}
+  - color: 7
+    starName: Violet
+    dress: {r: 0.56078434, g: 0.18431373, b: 0.7607843, a: 1}
+    carpet: {r: 0.83309805, g: 0.6900392, b: 0.909098, a: 1}
+    idle: {fileID: 21300000, guid: a747fe7961cc044fbb298159e020aa64, type: 3}
+    drag: {fileID: 21300000, guid: ac0e1cc03ca7b4d4a88642df378375c9, type: 3}
+    walkout: {fileID: 21300000, guid: 0e8250d9a2cc64e69b523593387854f3, type: 3}
+    celebrate: {fileID: 21300000, guid: 935b744d34a804169917856e6148151c, type: 3}
+    endingIdle: {fileID: 21300000, guid: 733419b16540949c69d0b2afe87f2862, type: 3}
+    endingDrag: {fileID: 21300000, guid: bac24b54abcd9445f9de09cc9c6f6643, type: 3}
+    endingCelebrate: {fileID: 21300000, guid: 8527f86490d7c442598ab81735cc71da, type: 3}
+  - color: 8
+    starName: Lilac
+    dress: {r: 0.79607844, g: 0.6627451, b: 0.96862745, a: 1}
+    carpet: {r: 0.9225098, g: 0.87184316, b: 0.9880784, a: 1}
+    idle: {fileID: 21300000, guid: b7b16a7e02a4948d2a1a86866e493b85, type: 3}
+    drag: {fileID: 21300000, guid: 59f1d3354e53d4f0aaccd23eda85eff3, type: 3}
+    walkout: {fileID: 21300000, guid: 47727e2bc871242fab0ae1f81e209723, type: 3}
+    celebrate: {fileID: 21300000, guid: 6fede6e81ac764996af57b0751964428, type: 3}
+    endingIdle: {fileID: 21300000, guid: a19e04ae487bf4721ab6e91c2e485358, type: 3}
+    endingDrag: {fileID: 21300000, guid: 01d7dd102564344be9facc69baafae0b, type: 3}
+    endingCelebrate: {fileID: 21300000, guid: 7f8ec661ccac146c1aa7957619713513, type: 3}
+  - color: 9
+    starName: Rosa
+    dress: {r: 0.9490196, g: 0.29803923, b: 0.61960787, a: 1}
+    carpet: {r: 0.9806275, g: 0.7332549, b: 0.855451, a: 1}
+    idle: {fileID: 21300000, guid: 0cd7ded404edc45f8b7983e7f5e570cc, type: 3}
+    drag: {fileID: 21300000, guid: 0bf85168526904bf294bcb6b7c933384, type: 3}
+    walkout: {fileID: 21300000, guid: e458b405cd4064b96b954780b7f8f90a, type: 3}
+    celebrate: {fileID: 21300000, guid: 2e183eccf88a94429991a6790b3ea55c, type: 3}
+    endingIdle: {fileID: 21300000, guid: 642dee2a86f2a4416b7300043cf71d34, type: 3}
+    endingDrag: {fileID: 21300000, guid: 80f9377413f434391b7e38182597c755, type: 3}
+    endingCelebrate: {fileID: 21300000, guid: caf45806be29c44a79c9ba07f10b84fd, type: 3}
+  covered: {fileID: 21300000, guid: 9f7be11c0f9574b87abd515c36bf17e5, type: 3}
+  neutralCarpet: {r: 0.97, g: 0.96, b: 0.99, a: 1}
+  whiteDoor: {r: 0.94, g: 0.93, b: 0.97, a: 1}
+  whiteTrim: {r: 1, g: 1, b: 1, a: 1}
+  gold: {r: 1, g: 0.82, b: 0.42, a: 1}
