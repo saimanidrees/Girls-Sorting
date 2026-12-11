@@ -425,7 +425,7 @@
       <HintPath>/Applications/Unity/Hub/Editor/6000.0.84f1/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll</HintPath>
     </Reference>
     <Reference Include="nunit.framework">
-      <HintPath>/Users/saimon/Desktop/UnityProjects/GirlsSorting/Library/PackageCache/com.unity.ext.nunit@031a54704bff/net40/unity-custom/nunit.framework.dll</HintPath>
+      <HintPath>/Users/saimon/Desktop/UnityProjects/GitHub/Girls-Sorting/GirlsSorting/Library/PackageCache/com.unity.ext.nunit@031a54704bff/net40/unity-custom/nunit.framework.dll</HintPath>
     </Reference>
     <Reference Include="Unity.Android.Types">
       <HintPath>/Applications/Unity/Hub/Editor/6000.0.84f1/PlaybackEngines/AndroidPlayer/Unity.Android.Types.dll</HintPath>
@@ -812,16 +812,16 @@
       <HintPath>/Applications/Unity/Hub/Editor/6000.0.84f1/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/netstandard.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.TestRunner">
-      <HintPath>/Users/saimon/Desktop/UnityProjects/GirlsSorting/Library/ScriptAssemblies/UnityEngine.TestRunner.dll</HintPath>
+      <HintPath>/Users/saimon/Desktop/UnityProjects/GitHub/Girls-Sorting/GirlsSorting/Library/ScriptAssemblies/UnityEngine.TestRunner.dll</HintPath>
     </Reference>
     <Reference Include="UnityEditor.TestRunner">
-      <HintPath>/Users/saimon/Desktop/UnityProjects/GirlsSorting/Library/ScriptAssemblies/UnityEditor.TestRunner.dll</HintPath>
+      <HintPath>/Users/saimon/Desktop/UnityProjects/GitHub/Girls-Sorting/GirlsSorting/Library/ScriptAssemblies/UnityEditor.TestRunner.dll</HintPath>
     </Reference>
     <Reference Include="UnityEditor.UI">
-      <HintPath>/Users/saimon/Desktop/UnityProjects/GirlsSorting/Library/ScriptAssemblies/UnityEditor.UI.dll</HintPath>
+      <HintPath>/Users/saimon/Desktop/UnityProjects/GitHub/Girls-Sorting/GirlsSorting/Library/ScriptAssemblies/UnityEditor.UI.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UI">
-      <HintPath>/Users/saimon/Desktop/UnityProjects/GirlsSorting/Library/ScriptAssemblies/UnityEngine.UI.dll</HintPath>
+      <HintPath>/Users/saimon/Desktop/UnityProjects/GitHub/Girls-Sorting/GirlsSorting/Library/ScriptAssemblies/UnityEngine.UI.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>

@@ -3,57 +3,51 @@
     "m_SelectedProcess": {
         "deviceId": "149542558D009684",
         "name": "com.gps.girlssorting",
-        "processId": 13652,
+        "processId": 15299,
         "exited": false
     },
     "m_SelectedPriority": 0,
     "m_KnownProcessesForSerialization": [
         {
             "deviceId": "149542558D009684",
-            "name": "com.transsion.XOSLauncher",
-            "processId": 2107,
-            "exited": false
-        },
-        {
-            "deviceId": "149542558D009684",
-            "name": "com.gps.girlssorting",
-            "processId": 18478,
-            "exited": false
-        },
-        {
-            "deviceId": "149542558D009684",
-            "name": "com.gps.girlssorting",
-            "processId": 25095,
-            "exited": false
-        },
-        {
-            "deviceId": "149542558D009684",
-            "name": "com.gps.girlssorting",
-            "processId": 26437,
-            "exited": false
-        },
-        {
-            "deviceId": "149542558D009684",
             "name": "com.gps.girlssorting",
             "processId": 10908,
-            "exited": false
+            "exited": true
         },
         {
             "deviceId": "149542558D009684",
             "name": "com.gps.girlssorting",
             "processId": 18269,
-            "exited": false
+            "exited": true
         },
         {
             "deviceId": "149542558D009684",
             "name": "com.gps.girlssorting",
             "processId": 25511,
-            "exited": false
+            "exited": true
         },
         {
             "deviceId": "149542558D009684",
             "name": "com.gps.girlssorting",
             "processId": 13652,
+            "exited": true
+        },
+        {
+            "deviceId": "149542558D009684",
+            "name": "com.transsion.XOSLauncher",
+            "processId": 2139,
+            "exited": false
+        },
+        {
+            "deviceId": "149542558D009684",
+            "name": "com.gps.girlssorting",
+            "processId": 27935,
+            "exited": false
+        },
+        {
+            "deviceId": "149542558D009684",
+            "name": "com.gps.girlssorting",
+            "processId": 15299,
             "exited": false
         }
     ],
