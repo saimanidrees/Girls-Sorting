@@ -161,6 +161,8 @@ namespace RunwaySort
         void OnApplicationPause(bool paused)
         {
             if (paused && _progress != null) SaveService.Save(_progress);
+            // Left while the No Internet card was up (often to turn Wi-Fi on: a "restored" may follow).
+            if (paused) ReportLeftAtCard();
             // Back from the settings (Wi-Fi, Private DNS): check again at once instead of waiting for the next round.
             if (!paused && _waitingForInternet) _internetCheckNow = true;
         }
@@ -478,10 +480,50 @@ namespace RunwaySort
         {
             if (_tutorial || popup.IsOpen || !board.IsActive) return;
             GameEvents.RaiseLevelLost(_level.level, LevelSeconds, board.MoveCount);
+            if (RampUnlocked && !RewardedAds.Busy && board.ExtraRampWouldSave())
+            {
+                OfferRescue();
+                return;
+            }
             string tip = UndoUnlocked && (board.CanUndo || board.CanRewind) ? "Tap Undo to go back to where it still works."
                 : RampUnlocked && board.CanAddExtraRamp ? "An Extra Ramp may help, or restart the show."
                 : "Restart the show to try again.";
             hud.ShowToast("This show can't be finished from here.\n" + tip, 4f);
+            if (UndoUnlocked && (board.CanUndo || board.CanRewind)) hud.undoButton.Bump();
+            RefreshBoosters();
+        }
+
+        /// <summary>
+        /// The board just became impossible to win and one more ramp would make it winnable again: offer that ramp
+        /// (a rewarded video when none is in stock and coins are short) instead of leaving the player to restart.
+        /// Undo stays on offer when it can help. Closing the card keeps playing. Analytics: "rescue_offer".
+        /// </summary>
+        void OfferRescue()
+        {
+            bool withAd = NeedsAd(_progress.extraRamps, config.extraRampPrice);
+            int level = _level.level;
+            GameEvents.RaiseRescueOffer("shown", level, withAd);
+            var options = new System.Collections.Generic.List<PopupButton>();
+            if (UndoUnlocked && (board.CanUndo || board.CanRewind))
+                options.Add(new PopupButton("Undo", () =>
+                {
+                    GameEvents.RaiseRescueOffer("undo", level, withAd);
+                    UseUndo();
+                }));
+            options.Add(new PopupButton(withAd ? "+1 Ramp (Ad)" : "+1 Ramp", () =>
+            {
+                GameEvents.RaiseRescueOffer("ramp", level, withAd);
+                UseExtraRamp("rescue_ramp");
+            }, true, art.iconRamp));
+            popup.Show(new PopupCard
+            {
+                title = "NO WAY THROUGH",
+                icon = art.iconRamp,
+                body = "This show can't be finished from here.\nRoll out one more ramp to park on and keep going.",
+                showClose = true,
+                onClose = () => GameEvents.RaiseRescueOffer("declined", level, withAd),
+                buttons = options.ToArray()
+            });
             if (UndoUnlocked && (board.CanUndo || board.CanRewind)) hud.undoButton.Bump();
             RefreshBoosters();
         }
@@ -644,6 +686,7 @@ namespace RunwaySort
         {
             if (Application.internetReachability == NetworkReachability.NotReachable)
             {
+                _offlineReason = ConnectionCheck.NoNetwork;
                 done(false);
                 yield break;
             }
@@ -651,9 +694,32 @@ namespace RunwaySort
             {
                 req.timeout = 5;
                 yield return req.SendWebRequest();
-                done(req.result == UnityEngine.Networking.UnityWebRequest.Result.Success && req.responseCode == 204);
+                _offlineReason = ConnectionCheck.Classify(req);
+                done(_offlineReason == ConnectionCheck.Ok);
             }
         }
+
+        /// <summary>Why the last check failed (<see cref="ConnectionCheck"/>), for analytics.</summary>
+        string _offlineReason = ConnectionCheck.Ok;
+
+        string AccessReason(Access access)
+        {
+            return access == Access.AdsBlocked ? ConnectionCheck.AdsBlocked : access == Access.Offline ? _offlineReason : ConnectionCheck.Ok;
+        }
+
+        /// <summary>The player left the game (home button, app switch, closed it) while the card was up: the
+        /// "left" action, so leaving is told apart from pressing Quit. Players who went to turn Wi-Fi on and came
+        /// back send a "restored" afterwards.</summary>
+        bool _quittingAtCard;
+
+        void ReportLeftAtCard()
+        {
+            if (_quittingAtCard || !_waitingForInternet || !popup.IsOpen || _level == null) return;
+            GameEvents.RaiseInternetPopup(PopupAction(_cardAccess, "left"), _level.level, Time.realtimeSinceStartup - _cardSince, AccessReason(_cardAccess));
+        }
+
+        Access _cardAccess = Access.Ok;
+        float _cardSince;
 
         /// <summary>
         /// Ad servers: blocked when none of them resolves to a real address. Ad blockers (Private DNS such as AdGuard,
@@ -732,8 +798,10 @@ namespace RunwaySort
                 {
                     if (access != shown || !popup.IsOpen)
                     {
-                        if (access != shown) GameEvents.RaiseInternetPopup(PopupAction(access, "shown"), _level.level, 0f);
+                        if (access != shown) GameEvents.RaiseInternetPopup(PopupAction(access, "shown"), _level.level, 0f, AccessReason(access));
                         shown = access;
+                        _cardAccess = access;
+                        _cardSince = since;
                         ShowAccessCard(access);
                     }
                     _internetCheckNow = false;
@@ -751,13 +819,13 @@ namespace RunwaySort
                 }
                 popup.Close();
                 hud.ShowToast(shown == Access.Offline ? "You're back online!" : "Thank you! The show goes on.", 1.5f);
-                GameEvents.RaiseInternetPopup(PopupAction(shown, "restored"), _level.level, Time.realtimeSinceStartup - since);
+                GameEvents.RaiseInternetPopup(PopupAction(shown, "restored"), _level.level, Time.realtimeSinceStartup - since, ConnectionCheck.Ok);
             }
             _waitingForInternet = false;
             then();
         }
 
-        /// <summary>Analytics action: "shown" / "restored" / "quit" for No Internet, "adblock_..." for Ads Blocked.</summary>
+        /// <summary>Analytics action: "shown" / "restored" / "quit" / "left" for No Internet, "adblock_..." for Ads Blocked.</summary>
         static string PopupAction(Access access, string action)
         {
             return access == Access.AdsBlocked ? "adblock_" + action : action;
@@ -784,7 +852,8 @@ namespace RunwaySort
 
         void QuitForInternet(Access access)
         {
-            GameEvents.RaiseInternetPopup(PopupAction(access, "quit"), _level.level, 0f);
+            GameEvents.RaiseInternetPopup(PopupAction(access, "quit"), _level.level, Time.realtimeSinceStartup - _cardSince, AccessReason(access));
+            _quittingAtCard = true; // Application.Quit pauses the app: not also "left"
             SaveService.Save(_progress);
             Application.Quit(); // does nothing in the Editor: the card simply comes back
         }
@@ -792,7 +861,9 @@ namespace RunwaySort
         /// <summary>Starting over counts as failing the level: the win streak resets.</summary>
         void Restart()
         {
-            GameEvents.RaiseLevelFailed(_level.level, _failShown ? "restart_stuck" : "restart", LevelSeconds);
+            // Analytics: level_fail is the one "lost this attempt" event. Its reason says what the board was like:
+            // restart_stuck (out of moves), restart_lost (unwinnable, moves still left) or restart (a free choice).
+            GameEvents.RaiseLevelFailed(_level.level, _failShown ? "restart_stuck" : board.IsLost ? "restart_lost" : "restart", LevelSeconds);
             _progress.streak = 0;
             SaveService.Save(_progress);
             if (ScreenFlash.Instance != null) ScreenFlash.Instance.Flash(Color.black, 0.6f, 0.4f);
@@ -998,12 +1069,16 @@ namespace RunwaySort
             AfterSpend();
         }
 
-        void UseExtraRamp()
+        void UseExtraRamp() { UseExtraRamp("extra_ramp"); }
+
+        /// <param name="placement">Rewarded-ad placement when a video is needed: "extra_ramp" (booster button or jam
+        /// card) or "rescue_ramp" (the lost-board rescue card).</param>
+        void UseExtraRamp(string placement)
         {
             if (!RampUnlocked || !board.CanAddExtraRamp || RewardedAds.Busy) return;
             if (NeedsAd(_progress.extraRamps, config.extraRampPrice))
             {
-                EarnWithVideo("extra_ramp", "extra ramp", () => _progress.extraRamps++, UseExtraRamp);
+                EarnWithVideo(placement, "extra ramp", () => _progress.extraRamps++, () => UseExtraRamp(placement));
                 return;
             }
             if (!Pay(ref _progress.extraRamps, config.extraRampPrice)) return;

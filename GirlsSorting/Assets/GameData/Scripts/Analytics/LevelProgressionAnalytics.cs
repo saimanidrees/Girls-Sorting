@@ -39,6 +39,7 @@ public class LevelProgressionAnalytics : MonoBehaviour
         GameEvents.LevelStuck += OnLevelStuck;
         GameEvents.LevelLost += OnLevelLost;
         GameEvents.InternetPopup += OnInternetPopup;
+        GameEvents.RescueOffer += OnRescueOffer;
         GameEvents.BoosterUsed += OnBoosterUsed;
         GameEvents.ScreenOpened += OnScreenOpened;
         GameEvents.TutorialCompleted += OnTutorialCompleted;
@@ -55,6 +56,7 @@ public class LevelProgressionAnalytics : MonoBehaviour
         GameEvents.LevelStuck -= OnLevelStuck;
         GameEvents.LevelLost -= OnLevelLost;
         GameEvents.InternetPopup -= OnInternetPopup;
+        GameEvents.RescueOffer -= OnRescueOffer;
         GameEvents.BoosterUsed -= OnBoosterUsed;
         GameEvents.ScreenOpened -= OnScreenOpened;
         GameEvents.TutorialCompleted -= OnTutorialCompleted;
@@ -112,11 +114,19 @@ public class LevelProgressionAnalytics : MonoBehaviour
         if (analytics) analytics.LevelStuck(level, seconds);
     }
 
-    private void OnInternetPopup(string action, int level, float seconds)
+    private void OnInternetPopup(string action, int level, float seconds, string reason)
     {
         var analytics = AnalyticsEventsManager.Instance;
-        Log("INTERNET POPUP " + action + " after level " + level + (seconds > 0f ? ", waited " + seconds.ToString("0") + " s" : ""), analytics);
-        if (analytics) analytics.InternetPopup(action, level, seconds);
+        Log("INTERNET POPUP " + action + " after level " + level + (string.IsNullOrEmpty(reason) ? "" : " (" + reason + ")")
+            + (seconds > 0f ? ", waited " + seconds.ToString("0") + " s" : ""), analytics);
+        if (analytics) analytics.InternetPopup(action, level, seconds, reason);
+    }
+
+    private void OnRescueOffer(string action, int level, bool withAd)
+    {
+        var analytics = AnalyticsEventsManager.Instance;
+        Log("RESCUE OFFER " + action + " on level " + level + (withAd ? " (ad)" : " (stock/coins)"), analytics);
+        if (analytics) analytics.RescueOffer(action, level, withAd);
     }
 
     private void OnLevelLost(int level, float seconds, int moves)

@@ -509,5 +509,21 @@ namespace RunwaySort.Tests
             RunwaySort.SaveService.MoveToInternetSchedule(current);
             Assert.AreEqual(33, current.internetCheckedLevel);
         }
+
+        [Test]
+        public void ConnectionCheck_NamesWhyTheCheckFailed()
+        {
+            var success = UnityEngine.Networking.UnityWebRequest.Result.Success;
+            var connection = UnityEngine.Networking.UnityWebRequest.Result.ConnectionError;
+            var protocol = UnityEngine.Networking.UnityWebRequest.Result.ProtocolError;
+            Assert.AreEqual(RunwaySort.ConnectionCheck.Ok, RunwaySort.ConnectionCheck.Classify(true, success, 204, null));
+            Assert.AreEqual("no_network", RunwaySort.ConnectionCheck.Classify(false, success, 204, null));
+            Assert.AreEqual("captive_portal", RunwaySort.ConnectionCheck.Classify(true, success, 200, null));
+            Assert.AreEqual("captive_portal", RunwaySort.ConnectionCheck.Classify(true, protocol, 302, "HTTP/1.1 302 Found"));
+            Assert.AreEqual("dns_error", RunwaySort.ConnectionCheck.Classify(true, connection, 0, "Cannot resolve destination host"));
+            Assert.AreEqual("timeout", RunwaySort.ConnectionCheck.Classify(true, connection, 0, "Request timeout"));
+            Assert.AreEqual("no_connection", RunwaySort.ConnectionCheck.Classify(true, connection, 0, "Cannot connect to destination host"));
+            Assert.AreEqual("no_connection", RunwaySort.ConnectionCheck.Classify(true, connection, 0, null));
+        }
     }
 }

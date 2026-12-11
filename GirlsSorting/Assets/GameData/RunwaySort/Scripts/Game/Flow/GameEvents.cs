@@ -43,8 +43,13 @@ namespace RunwaySort
         /// <summary>The board became impossible to win while moves were still left; the game warned the player.
         /// Args: level, seconds played, moves made.</summary>
         public static event Action<int, float, int> LevelLost;
-        /// <summary>The "No Internet" card. Args: action ("shown", "restored", "quit"), level just finished, seconds waited.</summary>
-        public static event Action<string, int, float> InternetPopup;
+        /// <summary>The "No Internet" / "Ads Blocked" card. Args: action ("shown", "restored", "quit", "left": the app was
+        /// sent to the background or closed while the card was up; "adblock_..." for Ads Blocked), level just finished,
+        /// seconds waited, reason the check failed (see <see cref="ConnectionCheck"/>; "" once restored).</summary>
+        public static event Action<string, int, float, string> InternetPopup;
+        /// <summary>The lost-board rescue card. Args: action ("shown", "ramp", "undo", "declined"), level, whether the
+        /// ramp costs a rewarded video (none in stock, not enough coins).</summary>
+        public static event Action<string, int, bool> RescueOffer;
 
         /// <summary>Args: booster ("undo", "hint", "extra_ramp"), level, paid with coins (false = from stock).</summary>
         public static event Action<string, int, bool> BoosterUsed;
@@ -96,9 +101,14 @@ namespace RunwaySort
             if (LevelStuck != null) LevelStuck(level, seconds);
         }
 
-        internal static void RaiseInternetPopup(string action, int level, float seconds)
+        internal static void RaiseInternetPopup(string action, int level, float seconds, string reason)
         {
-            if (InternetPopup != null) InternetPopup(action, level, seconds);
+            if (InternetPopup != null) InternetPopup(action, level, seconds, reason ?? "");
+        }
+
+        internal static void RaiseRescueOffer(string action, int level, bool withAd)
+        {
+            if (RescueOffer != null) RescueOffer(action, level, withAd);
         }
 
         internal static void RaiseLevelLost(int level, float seconds, int moves)

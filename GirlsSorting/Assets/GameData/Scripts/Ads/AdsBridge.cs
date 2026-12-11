@@ -122,7 +122,7 @@ public class AdsBridge : MonoBehaviour
     /// The No Internet / Ads Blocked card closed because ads can be reached again: load whatever is missing now
     /// rather than when the ads kit's own retry timers come round.
     /// </summary>
-    private void OnInternetPopup(string action, int level, float seconds)
+    private void OnInternetPopup(string action, int level, float seconds, string reason)
     {
         if (action != "restored" && action != "adblock_restored") return;
         if (AdController.instance != null) AdController.instance.ReloadMissingAds();

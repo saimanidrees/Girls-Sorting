@@ -68,4 +68,48 @@ namespace RunwaySort
             return every > 0 && wonLevel >= lastCheckedLevel + every;
         }
     }
+
+    /// <summary>
+    /// Why a connection check failed, as sent in analytics ("no_internet" reason, "internet_popup" reason). The check
+    /// asks Google's connectivity address, which answers 204 only when the internet really works.
+    /// </summary>
+    public static class ConnectionCheck
+    {
+        /// <summary>The internet works.</summary>
+        public const string Ok = "";
+        /// <summary>No Wi-Fi or mobile data at all (flight mode, data off).</summary>
+        public const string NoNetwork = "no_network";
+        /// <summary>On a network, but the address could not be looked up: broken DNS or a blocking Private DNS.</summary>
+        public const string DnsError = "dns_error";
+        /// <summary>On a network, but no answer in time: a very slow or dead connection.</summary>
+        public const string Timeout = "timeout";
+        /// <summary>On a network, but the server could not be reached (refused, dropped, TLS failed).</summary>
+        public const string NoConnection = "no_connection";
+        /// <summary>An answer came, but not the real one: login-page Wi-Fi or a used-up data plan.</summary>
+        public const string CaptivePortal = "captive_portal";
+        /// <summary>The internet works but the ad servers are blocked (ad blocker, ad-blocking Private DNS).</summary>
+        public const string AdsBlocked = "ads_blocked";
+
+        /// <param name="reachable">False when the phone reports no network at all (no request was sent).</param>
+        /// <param name="result">The request's result, as UnityWebRequest.Result.</param>
+        /// <param name="responseCode">The HTTP status (204 when the internet works).</param>
+        /// <param name="error">The request's error text, if any.</param>
+        public static string Classify(bool reachable, UnityEngine.Networking.UnityWebRequest.Result result, long responseCode, string error)
+        {
+            if (!reachable) return NoNetwork;
+            if (result == UnityEngine.Networking.UnityWebRequest.Result.Success)
+                return responseCode == 204 ? Ok : CaptivePortal;
+            if (result == UnityEngine.Networking.UnityWebRequest.Result.ProtocolError) return CaptivePortal;
+            string e = (error ?? "").ToLowerInvariant();
+            if (e.Contains("resolve") || e.Contains("dns") || e.Contains("host not found")) return DnsError;
+            if (e.Contains("timeout") || e.Contains("timed out")) return Timeout;
+            return NoConnection;
+        }
+
+        /// <summary>The same for a finished request.</summary>
+        public static string Classify(UnityEngine.Networking.UnityWebRequest request)
+        {
+            return Classify(true, request.result, request.responseCode, request.error);
+        }
+    }
 }

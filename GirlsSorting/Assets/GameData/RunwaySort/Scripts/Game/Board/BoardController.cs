@@ -490,6 +490,18 @@ namespace RunwaySort
         }
 
         /// <summary>
+        /// Whether an Extra Ramp would turn the current position back into one that can be won (a winning line is
+        /// found, not merely "too big to prove lost"). A dry run on a copy: the board is not touched.
+        /// </summary>
+        public bool ExtraRampWouldSave()
+        {
+            if (!CanAddExtraRamp) return false;
+            _probe.CopyFrom(_state);
+            if (_probe.AddExtraRamp() < 0) return false;
+            return _undoSolver.Solve(_probe, config.hintSolverNodes).solved;
+        }
+
+        /// <summary>
         /// Newest saved position further back than Undo can reach that can still be won, or -1. Cached per board
         /// version. A paid Extra Ramp is kept: it is added to the old position when that one did not have it yet.
         /// </summary>

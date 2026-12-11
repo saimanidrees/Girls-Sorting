@@ -354,6 +354,23 @@ public class FinzAnalysisManager : MonoBehaviour
 #endif
 
 #if USE_ADMOB_PAID_EVENT
+    /// <summary>
+    /// The ad_format of an AdMob impression, in AppLovin MAX's words (BANNER, MREC, INTER, REWARDED,
+    /// REWARDED_INTER) plus APP_OPEN, from the ad type the AdMob controller passes (e.g. "OPEN_AD", "BANNER_ADMOB").
+    /// </summary>
+    static string AdMobFormat(string adString)
+    {
+        string s = (adString ?? "").ToUpperInvariant();
+        if (s.Contains("OPEN")) return "APP_OPEN";
+        if (s.Contains("REWARDED_INTER")) return "REWARDED_INTER";
+        if (s.Contains("REWARD")) return "REWARDED";
+        if (s.Contains("INTER")) return "INTER";
+        if (s.Contains("MREC")) return "MREC";
+        if (s.Contains("BANNER")) return "BANNER";
+        if (s.Contains("STATIC")) return "STATIC";
+        return string.IsNullOrEmpty(s) ? "UNKNOWN" : s;
+    }
+
     public void PaidAdAnalytics(string adString, ResponseInfo info, GoogleMobileAds.Api.AdValue adValue)
     {
         // if adcontroller is not intialized or analytics are not enabled from user or any args or parameter is send with null
@@ -381,7 +398,10 @@ public class FinzAnalysisManager : MonoBehaviour
                 new Parameter("value", (double)currentTroasCache),
                 new Parameter("currency", "" + adValue.CurrencyCode.ToString()),
                 new Parameter("precision", "" + adValue.Precision.ToString()),
-                new Parameter("network", "" + info.GetMediationAdapterClassName().ToString())
+                new Parameter("network", "" + info.GetMediationAdapterClassName().ToString()),
+                // Same names and format values as the AppLovin MAX impressions, so both can be grouped together.
+                new Parameter("ad_platform", "AdMob"),
+                new Parameter("ad_format", AdMobFormat(adString))
                 );
 
                 setAdValue(adString, "0");

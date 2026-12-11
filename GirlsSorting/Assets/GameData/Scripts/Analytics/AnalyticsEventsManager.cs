@@ -112,19 +112,23 @@ public class AnalyticsEventsManager : MonoBehaviour
 
     /// <summary>
     /// The device had no internet when an ad was about to load. Sent once per offline streak.
-    /// GameAnalytics: design event "Ads:NoInternet:&lt;ad_type&gt;". Firebase: "no_internet" with ad_type and level.
+    /// GameAnalytics: design event "Ads:NoInternet:&lt;ad_type&gt;". Firebase: "no_internet" with ad_type, level and
+    /// reason: no_network (no Wi-Fi or data), dns_error (connected but addresses don't resolve), timeout,
+    /// no_connection (connected but the server is unreachable) or captive_portal (login-page Wi-Fi, used-up data);
+    /// see RunwaySort.ConnectionCheck.
     /// Firebase keeps it on the device and uploads it when the internet returns (events over 72 hours late are dropped).
     /// </summary>
-    public void NoInternet(string adType)
+    public void NoInternet(string adType, string reason)
     {
         var level = LevelProgress.LevelCounter;
-        ShowLogs("Sending Ad Event: no internet (" + adType + ", level " + level + ")");
+        ShowLogs("Sending Ad Event: no internet (" + adType + ", level " + level + ", " + reason + ")");
         try
         {
             GameAnalytics.NewDesignEvent("Ads:NoInternet:" + adType, level);
             LogFirebase("no_internet",
                 new Parameter("ad_type", adType),
-                new Parameter("level", level));
+                new Parameter("level", level),
+                new Parameter("reason", string.IsNullOrEmpty(reason) ? "unknown" : reason));
         }
         catch (System.Exception e)
         {
@@ -178,6 +182,27 @@ public class AnalyticsEventsManager : MonoBehaviour
             new Parameter("level", savedLevel),
             new Parameter("session", session));
         if (firstLaunch) LogFirebase("first_launch_rs");
+        SetFirebaseUserProperty("install_build", InstallBuild(firstLaunch));
+    }
+
+    private const string InstallBuildKey = "analytics.installBuild";
+
+    /// <summary>
+    /// The app version this install started on, kept on the device from the first launch, for the "install_build"
+    /// user property: build cohorts that don't depend on first_open's version (which some installs lack or report
+    /// from a later build). Installs from before this property existed report "pre_" + the version they first ran
+    /// it on (their real install build is unknown). Cleared with the app's data.
+    /// </summary>
+    private static string InstallBuild(bool firstLaunch)
+    {
+        string build = PlayerPrefs.GetString(InstallBuildKey, "");
+        if (string.IsNullOrEmpty(build))
+        {
+            build = firstLaunch ? Application.version : "pre_" + Application.version;
+            PlayerPrefs.SetString(InstallBuildKey, build);
+            PlayerPrefs.Save();
+        }
+        return build;
     }
 
     public void GameplayReady(float secondsSinceLaunch)
@@ -218,6 +243,16 @@ public class AnalyticsEventsManager : MonoBehaviour
         SetFirebaseUserProperty("max_level", level.ToString());
     }
 
+    /// <summary>
+    /// The one event for a lost attempt: the player restarted the level (from the jam card, the settings or "Are you
+    /// sure?"). Firebase "level_fail" with reason:
+    ///   restart_stuck  restarted after the out-of-moves card ("level_stuck");
+    ///   restart_lost   restarted on a board that could no longer be won, moves still left ("level_lost");
+    ///   restart        restarted while the board could still be won.
+    /// The other level events mark moments inside an attempt, not its end: "level_stuck" (no moves left, the jam
+    /// card opened) and "level_lost" (the board became unwinnable). An attempt ends in "level_complete" or
+    /// "level_fail", or in neither when the player leaves the game.
+    /// </summary>
     public void LevelFail(int level, string reason, float seconds, int attempt)
     {
         ProgressionEventFail(level);
@@ -235,7 +270,9 @@ public class AnalyticsEventsManager : MonoBehaviour
         LogFirebase("level_stuck", new Parameter("level", level), new Parameter("seconds", (double)seconds));
     }
 
-    /// <summary>The board became impossible to win while moves were left; the game showed the early warning.
+    /// <summary>The board became impossible to win while moves were left; the game showed the early warning (or the
+    /// rescue card, see "rescue_offer"). Not a lost level: the attempt goes on and can still be won with Undo, Rewind
+    /// or an Extra Ramp. Once per dead end (again only after the board was winnable again in between).
     /// GameAnalytics: "Level:Lost:&lt;level&gt;" (value = seconds). Firebase: "level_lost" with level, seconds, moves.</summary>
     public void LevelLost(int level, float seconds, int moves)
     {
@@ -243,12 +280,28 @@ public class AnalyticsEventsManager : MonoBehaviour
         LogFirebase("level_lost", new Parameter("level", level), new Parameter("seconds", (double)seconds), new Parameter("moves", moves));
     }
 
-    /// <summary>The No Internet card: action "shown", "restored" (with seconds waited) or "quit".
+    /// <summary>The No Internet / Ads Blocked card. Firebase "internet_popup":
+    /// action: "shown"; "restored" (back online, the game went on); "quit" (pressed Quit, the app closed);
+    ///         "left" (sent the app to the background or closed it with the card up; a later "restored" means the
+    ///         player came back, e.g. after turning Wi-Fi on). Ads Blocked uses "adblock_shown" and so on.
+    /// reason: why the check failed: no_network, dns_error, timeout, no_connection, captive_portal, ads_blocked
+    ///         (see RunwaySort.ConnectionCheck); empty for "restored".
+    /// seconds: how long the card had been up ("restored", "quit", "left").
     /// Sent while offline, Firebase keeps it on the device and uploads it once the internet is back.</summary>
-    public void InternetPopup(string action, int level, float seconds)
+    public void InternetPopup(string action, int level, float seconds, string reason)
     {
         GameAnalytics.NewDesignEvent("Internet:Popup:" + action, level);
-        LogFirebase("internet_popup", new Parameter("action", action), new Parameter("level", level), new Parameter("seconds", (double)seconds));
+        LogFirebase("internet_popup", new Parameter("action", action), new Parameter("level", level),
+            new Parameter("seconds", (double)seconds), new Parameter("reason", reason ?? ""));
+    }
+
+    /// <summary>The lost-board rescue card (an extra ramp would make the board winnable again). Firebase
+    /// "rescue_offer": action "shown", "ramp" (took the ramp), "undo" (took Undo instead) or "declined" (closed it);
+    /// with_ad 1 when the ramp costs a rewarded video. The video itself is "rewarded_ad" with placement "rescue_ramp".</summary>
+    public void RescueOffer(string action, int level, bool withAd)
+    {
+        GameAnalytics.NewDesignEvent("Rescue:" + action, level);
+        LogFirebase("rescue_offer", new Parameter("action", action), new Parameter("level", level), new Parameter("with_ad", withAd ? 1 : 0));
     }
 
     public void BoosterUsed(string booster, int level, bool paidWithCoins)
@@ -335,15 +388,27 @@ public class AnalyticsEventsManager : MonoBehaviour
 
     private void Update()
     {
+        if (_pendingUserProperties.Count > 0 && FirebaseReady)
+        {
+            var properties = new List<KeyValuePair<string, string>>(_pendingUserProperties);
+            _pendingUserProperties.Clear();
+            foreach (var p in properties) SetFirebaseUserProperty(p.Key, p.Value);
+        }
         if (_firebaseQueue.Count == 0 || !FirebaseReady) return;
         var pending = _firebaseQueue.ToArray();
         _firebaseQueue.Clear();
         foreach (var e in pending) LogFirebase(e.Key, e.Value);
     }
 
+    private readonly Dictionary<string, string> _pendingUserProperties = new Dictionary<string, string>();
+
     private void SetFirebaseUserProperty(string name, string value)
     {
-        if (!FirebaseReady) return;
+        if (!FirebaseReady)
+        {
+            _pendingUserProperties[name] = value; // set once Firebase is ready (see Update)
+            return;
+        }
         try { FirebaseAnalytics.SetUserProperty(name, value); }
         catch (System.Exception e) { ShowLogs("Firebase user property " + name + " not set: " + e.Message); }
     }

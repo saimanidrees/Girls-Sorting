@@ -89,6 +89,7 @@ public class AdController : MonoBehaviour
     private bool noInternetReported = false;      // "no_internet" is sent once per offline streak
     private const float OFFLINE_RECHECK_SECONDS = 30f;
     private bool hasInternet = true;              // result of the last real internet check (assume online until checked)
+    private string lastOfflineReason = "";        // why the last check failed (RunwaySort.ConnectionCheck), for "no_internet"
     private Coroutine internetCheckRoutine;
     private float lastInternetCheckTime = -999f;
     private const float INTERNET_CHECK_SECONDS = 30f;
@@ -1354,7 +1355,8 @@ public class AdController : MonoBehaviour
         if (!noInternetReported)
         {
             noInternetReported = true;
-            if (AnalyticsEventsManager.Instance) AnalyticsEventsManager.Instance.NoInternet(adType);
+            string reason = Application.internetReachability == NetworkReachability.NotReachable ? RunwaySort.ConnectionCheck.NoNetwork : lastOfflineReason;
+            if (AnalyticsEventsManager.Instance) AnalyticsEventsManager.Instance.NoInternet(adType, reason);
         }
         CancelInvoke(loadMethod);
         Invoke(loadMethod, OFFLINE_RECHECK_SECONDS);
@@ -1407,6 +1409,7 @@ public class AdController : MonoBehaviour
             if (Application.internetReachability == NetworkReachability.NotReachable)
             {
                 hasInternet = false; // no network at all, no request needed
+                lastOfflineReason = RunwaySort.ConnectionCheck.NoNetwork;
             }
             else
             {
@@ -1414,7 +1417,8 @@ public class AdController : MonoBehaviour
                 {
                     req.timeout = 5;
                     yield return req.SendWebRequest();
-                    hasInternet = req.result == UnityEngine.Networking.UnityWebRequest.Result.Success && req.responseCode == 204;
+                    lastOfflineReason = RunwaySort.ConnectionCheck.Classify(req);
+                    hasInternet = lastOfflineReason == RunwaySort.ConnectionCheck.Ok;
                 }
             }
             lastInternetCheckTime = Time.realtimeSinceStartup;
