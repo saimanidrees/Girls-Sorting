@@ -210,6 +210,17 @@ namespace RunwaySort.Core
             list[13].revealPercent = 100;
             Soften(list[15], 70, 90, 20); // 16
             list[15].revealPercent = 100;
+            // 11 and 12, same data: 11 got nobody stuck (0 of 345; its third white ramp means moves never run out)
+            // and 12 got 19% (55 of 283, the most undos of 9–15). Target about 3% on 11 (like 15) and under 12's 19%.
+            // Both keep two white ramps (a third gave 11 no stuck at all) and show every model.
+            // Before -> after (bot win, early stuck, "?" models): 11 84/0/14 (3 whites) -> ~98/32/0;
+            // 12 ~60/23/6 -> ~85/31/0.
+            Soften(list[10], 90, 100, 20); // 11
+            list[10].revealPercent = 100;
+            list[10].maxExtraWhites = 0;
+            Soften(list[11], 72, 90, 15); // 12
+            list[11].revealPercent = 100;
+            list[11].maxExtraWhites = 0;
 
             // Levels 51–100, generated 2026-11-18 (no reference video). Same 10-level rhythm; the difficulty is capped:
             // no level under 11% bot wins except Super Hard 99, which is tuned like 49 (about 9%). See Band().
