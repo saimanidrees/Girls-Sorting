@@ -40,7 +40,9 @@ namespace RunwaySort
         public Sprite retryIcon;
 
         [Header("Internet check")]
-        [Tooltip("After finishing every this many levels (5, 10, 15 ...) the game needs an internet connection to go on. 0 = never. Remote Config 'internet_check_enabled' can switch it off.")]
+        [Tooltip("The first time after install, winning this level needs an internet connection to go on. 0 = no checks. Remote Config 'internet_check_first_level' overrides it; 'internet_check_enabled' switches all checks off.")]
+        public int internetCheckFirst = 5;
+        [Tooltip("After the first check, every this many won levels need an internet connection again, on any day. 0 = no more checks. Remote Config 'internet_check_every' overrides it.")]
         public int internetCheckEvery = 5;
         [Tooltip("Optional icon for the No Internet card.")]
         public Sprite noInternetIcon;
@@ -610,9 +612,14 @@ namespace RunwaySort
 
         void NextShow()
         {
-            // Every few finished levels (5, 10, 15 ...) the show only goes on with an internet connection.
-            if (_level != null && !_waitingForInternet && internetCheckEvery > 0 && _level.level % internetCheckEvery == 0 && (InternetGate.Enabled || InternetGate.AdsCheckEnabled))
+            // At the checkpoints the show only goes on with an internet connection: the first once level
+            // internet_check_first_level is won after install, then every internet_check_every won levels.
+            if (_level != null && !_waitingForInternet && (InternetGate.Enabled || InternetGate.AdsCheckEnabled)
+                && InternetGate.IsDue(_level.level, _progress.internetCheckedLevel, InternetGate.FirstLevel(internetCheckFirst), InternetGate.Every(internetCheckEvery)))
             {
+                // Saved before the check: a player who quits at the card is not asked again until the next checkpoint.
+                _progress.internetCheckedLevel = _level.level;
+                SaveService.Save(_progress);
                 StartCoroutine(RequireInternet(ContinueNextShow));
                 return;
             }

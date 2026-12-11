@@ -30,6 +30,12 @@ namespace RunwaySort
         public int introsSeen;
         /// <summary>Polaroids collected per star, indexed by <see cref="DressColor"/>.</summary>
         public int[] lookbook = new int[DressColors.Count + 1];
+        /// <summary>The won level that brought the last internet checkpoint; 0 while there has been none since
+        /// install, when the first-level value decides the first one (see <see cref="InternetGate.IsDue"/>).</summary>
+        public int internetCheckedLevel;
+        /// <summary>True once <see cref="internetCheckedLevel"/> is in use. False only in saves from builds before it
+        /// existed: those players are moved onto the old every-5-levels rhythm once (see SaveService.Load).</summary>
+        public bool internetScheduleSet;
 
         public bool HasSeen(LevelIntro intro) { return (introsSeen & (1 << (int)intro)) != 0; }
         public void MarkSeen(LevelIntro intro) { introsSeen |= 1 << (int)intro; }
@@ -39,6 +45,8 @@ namespace RunwaySort
     public static class SaveService
     {
         const string Key = "runwaysort.progress.v1";
+        /// <summary>The fixed internet checkpoint gap of 0.0.2 and earlier.</summary>
+        public const int LegacyInternetCheckEvery = 5;
 
         public static PlayerProgress Load()
         {
@@ -49,7 +57,8 @@ namespace RunwaySort
                 try { progress = JsonUtility.FromJson<PlayerProgress>(json); }
                 catch (Exception e) { Debug.LogWarning("Runway Sort: save data unreadable, starting fresh. " + e.Message); }
             }
-            if (progress == null) progress = new PlayerProgress();
+            if (progress == null) progress = new PlayerProgress { internetScheduleSet = true }; // a new install
+            MoveToInternetSchedule(progress);
             if (progress.lookbook == null || progress.lookbook.Length != DressColors.Count + 1)
             {
                 var book = new int[DressColors.Count + 1];
@@ -58,6 +67,18 @@ namespace RunwaySort
             }
             if (progress.level < 1) progress.level = 1;
             return progress;
+        }
+
+        /// <summary>
+        /// A save from 0.0.2 or earlier, which checked the internet after every 5th won level, carries on from the last
+        /// of those checkpoints: the update neither brings an extra checkpoint nor uses the first-install value.
+        /// </summary>
+        public static void MoveToInternetSchedule(PlayerProgress progress)
+        {
+            if (progress.internetScheduleSet) return;
+            int lastWon = Math.Max(0, progress.level - 1);
+            progress.internetCheckedLevel = lastWon / LegacyInternetCheckEvery * LegacyInternetCheckEvery;
+            progress.internetScheduleSet = true;
         }
 
         public static void Save(PlayerProgress progress)

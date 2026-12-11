@@ -17,6 +17,8 @@ using UnityEngine;
 /// - while a full-screen ad plays: the game's sound is paused (when the kit reports it);
 /// - Remote Config 'girls_cast' ("new" / "old") is handed to RunwaySort.GirlCast, which fixes the girls on the first launch;
 /// - the launch App Open ad may only show during the splash window: when it closes, the launch ad is switched off;
+/// - Remote Config 'internet_check_first_level' and 'internet_check_every' (default 5 and 5, see RunwaySort.InternetGate):
+///   the level whose win brings the first No Internet checkpoint after install, then the gap between later ones;
 /// - Remote Config 'adblock_check_enabled' (default false) turns on the Ads Blocked card at the internet checkpoints,
 ///   never for players who bought No Ads;
 /// - when the No Internet or Ads Blocked card closes, the ads that are not loaded are requested at once.
@@ -75,6 +77,8 @@ public class AdsBridge : MonoBehaviour
         RewardedAds.Provider = ShowRewarded;
         InternetGate.EnabledProvider = InternetCheckEnabled;
         InternetGate.AdsCheckProvider = AdsCheckEnabled;
+        InternetGate.FirstLevelProvider = InternetCheckFirstLevel;
+        InternetGate.EveryProvider = InternetCheckEvery;
     }
 
     private void OnDisable()
@@ -96,6 +100,8 @@ public class AdsBridge : MonoBehaviour
         if (RewardedAds.Provider == (System.Action<string, System.Action<RewardedResult>>)ShowRewarded) RewardedAds.Provider = null;
         InternetGate.EnabledProvider = null;
         InternetGate.AdsCheckProvider = null;
+        InternetGate.FirstLevelProvider = null;
+        InternetGate.EveryProvider = null;
     }
 
     private void OnGameLaunched(bool firstLaunch, int savedLevel)
@@ -269,6 +275,32 @@ public class AdsBridge : MonoBehaviour
         catch (System.Exception) { } // Firebase not ready or bad value: keep the check on
 #endif
         return true;
+    }
+
+    /// <summary>Remote Config "internet_check_first_level": the level whose win brings the first internet checkpoint
+    /// after install. Null when not set remotely (the game's default, 5, applies).</summary>
+    private static int? InternetCheckFirstLevel() { return RemoteInt("internet_check_first_level"); }
+
+    /// <summary>Remote Config "internet_check_every": won levels between later internet checkpoints. Null when not
+    /// set remotely (the game's default, 5, applies).</summary>
+    private static int? InternetCheckEvery() { return RemoteInt("internet_check_every"); }
+
+    /// <summary>A whole number from Remote Config, or null when it was never fetched, is not set or is not a number.</summary>
+    private static int? RemoteInt(string key)
+    {
+#if USE_FIREBASE && USE_REMOTE_CONFIG
+        try
+        {
+            var value = Firebase.RemoteConfig.FirebaseRemoteConfig.DefaultInstance.GetValue(key);
+            if (value.Source != Firebase.RemoteConfig.ValueSource.StaticValue)
+            {
+                long number;
+                if (long.TryParse(value.StringValue.Trim(), out number)) return (int)System.Math.Min(System.Math.Max(number, 0L), 100000L);
+            }
+        }
+        catch (System.Exception) { } // Firebase not ready: the default
+#endif
+        return null;
     }
 
     /// <summary>Remote Config "adblock_check_enabled" (default false), and never after No Ads was bought.</summary>

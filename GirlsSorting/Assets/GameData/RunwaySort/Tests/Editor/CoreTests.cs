@@ -428,5 +428,86 @@ namespace RunwaySort.Tests
                 }
             }
         }
+
+        // ------------------------------------------------------------------ internet checkpoints
+
+        [Test]
+        public void InternetCheck_FirstValueOnceThenGap()
+        {
+            // defaults 5 / 5: 5, 10, 15 ... as in 0.0.2
+            var due = new List<int>();
+            int last = 0;
+            for (int won = 1; won <= 20; won++)
+                if (RunwaySort.InternetGate.IsDue(won, last, 5, 5)) { due.Add(won); last = won; }
+            CollectionAssert.AreEqual(new[] { 5, 10, 15, 20 }, due);
+
+            // first 20, then every 7: the first value is used once, later ones count from the previous checkpoint
+            due.Clear();
+            last = 0;
+            for (int won = 1; won <= 45; won++)
+                if (RunwaySort.InternetGate.IsDue(won, last, 20, 7)) { due.Add(won); last = won; }
+            CollectionAssert.AreEqual(new[] { 20, 27, 34, 41 }, due);
+        }
+
+        [Test]
+        public void InternetCheck_FirstValueIgnoredAfterFirstCheckpoint()
+        {
+            // once a checkpoint happened (level 5), a later change of the first value does not matter
+            Assert.IsFalse(RunwaySort.InternetGate.IsDue(8, 5, 8, 5));
+            Assert.IsTrue(RunwaySort.InternetGate.IsDue(10, 5, 50, 5));
+            // first value raised remotely before the player reached it: the new value applies
+            Assert.IsFalse(RunwaySort.InternetGate.IsDue(5, 0, 20, 5));
+            Assert.IsTrue(RunwaySort.InternetGate.IsDue(20, 0, 20, 5));
+            // 0 switches off the first checkpoint, or the ones after it
+            Assert.IsFalse(RunwaySort.InternetGate.IsDue(100, 0, 0, 5));
+            Assert.IsFalse(RunwaySort.InternetGate.IsDue(100, 5, 5, 0));
+        }
+
+        [Test]
+        public void InternetCheck_RemoteValuesOverrideDefaults()
+        {
+            var first = RunwaySort.InternetGate.FirstLevelProvider;
+            var every = RunwaySort.InternetGate.EveryProvider;
+            try
+            {
+                RunwaySort.InternetGate.FirstLevelProvider = null;
+                RunwaySort.InternetGate.EveryProvider = () => null;
+                Assert.AreEqual(5, RunwaySort.InternetGate.FirstLevel(5));
+                Assert.AreEqual(5, RunwaySort.InternetGate.Every(5));
+                RunwaySort.InternetGate.FirstLevelProvider = () => 12;
+                RunwaySort.InternetGate.EveryProvider = () => -3;
+                Assert.AreEqual(12, RunwaySort.InternetGate.FirstLevel(5));
+                Assert.AreEqual(0, RunwaySort.InternetGate.Every(5));
+                RunwaySort.InternetGate.EveryProvider = () => { throw new System.Exception("not ready"); };
+                Assert.AreEqual(5, RunwaySort.InternetGate.Every(5));
+            }
+            finally
+            {
+                RunwaySort.InternetGate.FirstLevelProvider = first;
+                RunwaySort.InternetGate.EveryProvider = every;
+            }
+        }
+
+        [Test]
+        public void InternetCheck_OldSavesKeepTheirRhythm()
+        {
+            // level = the next level to play, so 23 means level 22 was the last won: last checkpoint 20, next 25
+            var old = new RunwaySort.PlayerProgress { level = 23 };
+            RunwaySort.SaveService.MoveToInternetSchedule(old);
+            Assert.IsTrue(old.internetScheduleSet);
+            Assert.AreEqual(20, old.internetCheckedLevel);
+            Assert.IsFalse(RunwaySort.InternetGate.IsDue(24, old.internetCheckedLevel, 5, 5));
+            Assert.IsTrue(RunwaySort.InternetGate.IsDue(25, old.internetCheckedLevel, 5, 5));
+
+            // an old save that never got to level 5 still gets the first-install value
+            var early = new RunwaySort.PlayerProgress { level = 4 };
+            RunwaySort.SaveService.MoveToInternetSchedule(early);
+            Assert.AreEqual(0, early.internetCheckedLevel);
+
+            // a save already on the new schedule is left alone
+            var current = new RunwaySort.PlayerProgress { level = 40, internetCheckedLevel = 33, internetScheduleSet = true };
+            RunwaySort.SaveService.MoveToInternetSchedule(current);
+            Assert.AreEqual(33, current.internetCheckedLevel);
+        }
     }
 }
