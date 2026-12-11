@@ -283,6 +283,7 @@ namespace RunwaySort.EditorTools
             popup.buttonIcons = new Image[3];
             popup.primarySprite = SceneBuilder.Art("button_green2");
             popup.secondarySprite = SceneBuilder.Art("button_purple2");
+            popup.videoIcon = SceneBuilder.Art("icon_video");
             for (int i = 0; i < 3; i++)
             {
                 bool primary = i == 0;

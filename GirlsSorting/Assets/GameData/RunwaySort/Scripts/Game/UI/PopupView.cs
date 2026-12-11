@@ -12,13 +12,16 @@ namespace RunwaySort
         public Action action;
         public bool primary;
         public Sprite icon;
+        /// <summary>Pressing it plays a rewarded video: a video badge sits on the button's corner (no "(Ad)" text).</summary>
+        public bool ad;
 
-        public PopupButton(string label, Action action, bool primary = false, Sprite icon = null)
+        public PopupButton(string label, Action action, bool primary = false, Sprite icon = null, bool ad = false)
         {
             this.label = label;
             this.action = action;
             this.primary = primary;
             this.icon = icon;
+            this.ad = ad;
         }
     }
 
@@ -63,8 +66,16 @@ namespace RunwaySort
         public Image[] buttonIcons = new Image[3];
         public Sprite primarySprite;
         public Sprite secondarySprite;
+        [Tooltip("Badge on the corner of a button that plays a rewarded video (icon_video).")]
+        public Sprite videoIcon;
+
+        // Button sizes by how many share the row, and the largest label size for each.
+        static readonly float[] ButtonWidth = { 420f, 352f, 236f };
+        static readonly float[] MaxLabelSize = { 64f, 64f, 46f };
+        const float MinLabelSize = 28f;
 
         readonly Action[] _actions = new Action[3];
+        readonly Image[] _adBadges = new Image[3];
         Action _onClose;
         bool _open;
 
@@ -143,26 +154,7 @@ namespace RunwaySort
 
             // Secondary (violet) buttons first, the primary (green) one last: it lands on the right of the row.
             int used = Mathf.Min(spec.buttons.Length, buttons.Length);
-            for (int i = 0; i < buttons.Length; i++)
-            {
-                bool on = i < used;
-                buttons[i].gameObject.SetActive(on);
-                _actions[i] = on ? spec.buttons[i].action : null;
-                if (!on) continue;
-                PopupButton b = spec.buttons[i];
-                buttonLabels[i].text = b.label;
-                var image = buttons[i].GetComponent<Image>();
-                if (image != null) image.sprite = b.primary ? primarySprite : secondarySprite;
-                if (buttonIcons[i] != null)
-                {
-                    buttonIcons[i].gameObject.SetActive(b.icon != null);
-                    if (b.icon != null) buttonIcons[i].sprite = b.icon;
-                }
-                var element = buttons[i].GetComponent<LayoutElement>();
-                if (element != null) element.preferredWidth = used >= 3 ? 236f : used == 2 ? 352f : 420f;
-                buttonLabels[i].enableAutoSizing = false;
-                buttonLabels[i].fontSize = used >= 3 ? 42f : b.label.Length > 6 ? 54f : 64f;
-            }
+            LayoutButtons(spec.buttons, used);
 
             _open = true;
             gameObject.SetActive(true);
@@ -171,6 +163,118 @@ namespace RunwaySort
             card.localScale = new Vector3(0.8f, 0.8f, 1f);
             Tween.Fade(group, 1f, 0.18f);
             Tween.Scale(card, 1f, 0.3f, Ease.OutBack);
+        }
+
+        /// <summary>
+        /// Fills the button row. Every label in the row gets the same size: the largest at which each one fits inside
+        /// its button next to its icon (never past the button's edge, whatever the text). Rewarded-video buttons get
+        /// a video badge on the corner instead of "(Ad)" in the text.
+        /// </summary>
+        void LayoutButtons(PopupButton[] specs, int used)
+        {
+            int sizeIndex = Mathf.Clamp(used, 1, 3) - 1;
+            float width = ButtonWidth[sizeIndex];
+            float size = MaxLabelSize[sizeIndex];
+            bool tight = used >= 3;
+            var room = new float[buttons.Length];
+
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                bool on = i < used;
+                buttons[i].gameObject.SetActive(on);
+                _actions[i] = on ? specs[i].action : null;
+                if (!on) continue;
+                PopupButton b = specs[i];
+                TMP_Text label = buttonLabels[i];
+                label.text = b.label ?? string.Empty;
+                label.enableAutoSizing = false;
+                label.textWrappingMode = TextWrappingModes.NoWrap;
+
+                var image = buttons[i].GetComponent<Image>();
+                if (image != null) image.sprite = b.primary ? primarySprite : secondarySprite;
+                var element = buttons[i].GetComponent<LayoutElement>();
+                if (element != null) element.preferredWidth = width;
+
+                // space for the label: the button less its side padding and the icon (smaller in a row of three)
+                float free = width;
+                var inner = buttons[i].GetComponent<HorizontalLayoutGroup>();
+                if (inner != null)
+                {
+                    int side = tight ? 18 : 30;
+                    inner.padding.left = side;
+                    inner.padding.right = side;
+                    inner.spacing = tight ? 8f : 12f;
+                    free -= side * 2;
+                }
+                Image glyph = buttonIcons[i];
+                if (glyph != null)
+                {
+                    glyph.gameObject.SetActive(b.icon != null);
+                    if (b.icon != null)
+                    {
+                        glyph.sprite = b.icon;
+                        float h = tight ? 56f : 72f;
+                        float w = h * b.icon.rect.width / Mathf.Max(1f, b.icon.rect.height);
+                        var glyphLayout = glyph.GetComponent<LayoutElement>();
+                        if (glyphLayout != null)
+                        {
+                            glyphLayout.preferredWidth = w;
+                            glyphLayout.preferredHeight = h;
+                        }
+                        free -= w + (inner != null ? inner.spacing : 0f);
+                    }
+                }
+                room[i] = Mathf.Max(1f, free);
+
+                // the size at which this label just fits (text width grows in step with the font size)
+                const float probe = 50f;
+                label.fontSize = probe;
+                float needed = label.GetPreferredValues(label.text, 9999f, 9999f).x;
+                if (needed > 0f) size = Mathf.Min(size, probe * room[i] / needed * 0.97f);
+
+                SetAdBadge(i, b.ad);
+            }
+
+            size = Mathf.Max(MinLabelSize, Mathf.Floor(size));
+            for (int i = 0; i < used; i++)
+            {
+                TMP_Text label = buttonLabels[i];
+                label.fontSize = size;
+                // never wider than its room: a label that still would not fit at the smallest size shrinks further
+                bool fits = label.GetPreferredValues(label.text, 9999f, 9999f).x <= room[i];
+                label.enableAutoSizing = !fits;
+                if (!fits)
+                {
+                    label.fontSizeMin = 18f;
+                    label.fontSizeMax = size;
+                }
+                var labelLayout = label.GetComponent<LayoutElement>();
+                if (labelLayout != null) labelLayout.preferredWidth = fits ? -1f : room[i];
+            }
+        }
+
+        void SetAdBadge(int i, bool show)
+        {
+            if (_adBadges[i] == null)
+            {
+                if (!show || videoIcon == null) return;
+                var go = new GameObject("AdBadge", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+                go.transform.SetParent(buttons[i].transform, false);
+                go.GetComponent<LayoutElement>().ignoreLayout = true;
+                var rect = (RectTransform)go.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(1f, 1f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.anchoredPosition = new Vector2(-14f, -6f);
+                rect.localEulerAngles = new Vector3(0f, 0f, -10f);
+                var badgeImage = go.GetComponent<Image>();
+                badgeImage.sprite = videoIcon;
+                badgeImage.preserveAspect = true;
+                badgeImage.raycastTarget = false;
+                float h = 50f;
+                rect.sizeDelta = new Vector2(h * videoIcon.rect.width / Mathf.Max(1f, videoIcon.rect.height), h);
+                _adBadges[i] = badgeImage;
+            }
+            _adBadges[i].gameObject.SetActive(show);
         }
 
         static void SetText(TMP_Text label, string text)

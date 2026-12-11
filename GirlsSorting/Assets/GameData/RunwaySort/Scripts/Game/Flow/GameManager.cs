@@ -510,15 +510,16 @@ namespace RunwaySort
                     GameEvents.RaiseRescueOffer("undo", level, withAd);
                     UseUndo();
                 }));
-            options.Add(new PopupButton(withAd ? "+1 Ramp (Ad)" : "+1 Ramp", () =>
+            options.Add(new PopupButton("+1 Ramp", () =>
             {
                 GameEvents.RaiseRescueOffer("ramp", level, withAd);
                 UseExtraRamp("rescue_ramp");
-            }, true, art.iconRamp));
+            }, true, art.iconRamp, withAd));
             popup.Show(new PopupCard
             {
                 title = "NO WAY THROUGH",
-                icon = art.iconRamp,
+                // the coloured ramp from the booster bar: the plain white glyph is lost on the cream card
+                icon = hud.rampButton.icon.sprite != null ? hud.rampButton.icon.sprite : art.iconRamp,
                 body = "This show can't be finished from here.\nRoll out one more ramp to park on and keep going.",
                 showClose = true,
                 onClose = () => GameEvents.RaiseRescueOffer("declined", level, withAd),
@@ -568,8 +569,9 @@ namespace RunwaySort
                 showClose = true
             };
             var options = new System.Collections.Generic.List<PopupButton>();
-            if (canRewind) options.Add(new PopupButton("Rewind", OfferRewind));
-            if (canRamp) options.Add(new PopupButton("Extra Ramp", UseExtraRamp));
+            if (canRewind) options.Add(new PopupButton("Rewind", OfferRewind, false, null, true));
+            if (canRamp) options.Add(new PopupButton("Extra Ramp", UseExtraRamp, false, null,
+                NeedsAd(_progress.extraRamps, config.extraRampPrice)));
             options.Add(new PopupButton("Retry", Restart, true, retryIcon));
             card.buttons = options.ToArray();
             popup.Show(card);
@@ -919,18 +921,24 @@ namespace RunwaySort
             StartCoroutine(UndoSeveral(steps));
         }
 
-        const string RewindLabel = "Rewind (Ad)";
-
         /// <summary>Undo was tapped in a dead end that Undo cannot get out of.</summary>
         void AskRewind(int undoSteps)
         {
             if (popup.IsOpen) return;
             AudioService.PlaySfx(Sfx.Button);
-            popup.Show(art.iconUndo, palette.gold, "Rewind?",
-                "The wrong turn came before your last finished line, so Undo can't fix this show. Rewind goes back to where it can still be won.",
-                RewindLabel, OfferRewind,
-                undoSteps > 0 ? "Undo anyway" : null, () => StartCoroutine(UndoSeveral(undoSteps)),
-                "Not now", null);
+            var options = new System.Collections.Generic.List<PopupButton>();
+            if (undoSteps > 0) options.Add(new PopupButton("Undo anyway", () => StartCoroutine(UndoSeveral(undoSteps))));
+            options.Add(new PopupButton("Not now", null));
+            options.Add(new PopupButton("Rewind", OfferRewind, true, null, true));
+            popup.Show(new PopupCard
+            {
+                title = "Rewind?",
+                icon = art.iconUndo,
+                iconColor = palette.gold,
+                iconHeight = 150f,
+                body = "The wrong turn came before your last finished line, so Undo can't fix this show. Rewind goes back to where it can still be won.",
+                buttons = options.ToArray()
+            });
         }
 
         /// <summary>Rewind costs a rewarded video (or one of the daily free uses when no video can show).</summary>

@@ -10722,6 +10722,7 @@ MonoBehaviour:
   - {fileID: 128601935}
   primarySprite: {fileID: 21300000, guid: 13b6c811ad4454f86ad3d201d1bf413a, type: 3}
   secondarySprite: {fileID: 21300000, guid: c2210176a23604cde86ea7d2ef84976d, type: 3}
+  videoIcon: {fileID: 21300000, guid: 1f791dbf13b1d45119131102079f2378, type: 3}
 --- !u!114 &376095849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36511,6 +36512,7 @@ MonoBehaviour:
   goalIcon: {fileID: 21300000, guid: 77350509b62514facb98ea7094af8eeb, type: 3}
   failBadge: {fileID: 21300000, guid: 6f948f5096d2a49448ec99133ec0b990, type: 3}
   retryIcon: {fileID: 21300000, guid: dee3517b829364905bee096f699bf235, type: 3}
+  internetCheckFirst: 5
   internetCheckEvery: 5
   noInternetIcon: {fileID: 21300000, guid: 5d2cb6d4f62344652900d417959db19c, type: 3}
   adsBlockedIcon: {fileID: 0}
