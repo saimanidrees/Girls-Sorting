@@ -161,7 +161,7 @@ namespace RunwaySort.Core
             Ease(list[18], 13, 20, 100);
             Reorder(list, 10, new[] { 11, 17, 12, 10, 13, 15, 16, 14, 18, 19 });
             // Floor 2026-11-18: no level below about 11% bot wins. These were 1–8%.
-            Ease(list[23], 13, 20, 100); // 24 Hard
+            // (24 Hard was eased here to 13–20%; it is softened further below, 2026-12-11.)
             Ease(list[28], 13, 20, 100); // 29 Super Hard
             Ease(list[32], 13, 30, 100); // 33
             Ease(list[47], 13, 25, 100); // 48
@@ -187,6 +187,21 @@ namespace RunwaySort.Core
             Soften(list[17], 50, 70, 25); // 18
             Soften(list[18], 40, 55, 30); // 19 Super Hard
             Soften(list[19], 75, 100, 20, 1); // 20 VIP rope intro: one way in is the lesson (yellow opens the ropes)
+
+            // Softened 2026-12-11 from live data (Firebase, build 0.0.2, Dec 6–10). Stuck players / players reaching:
+            // 21 77%, 24 69% (2.3 tries to win), 30 73% (2.5 tries), 31 90%. The bot jammed in the opening in 80–98%
+            // of games on 21, 24 and 30. Hidden models cost players far more than the bot, so 30 and 31 show them on
+            // the starting board. Before -> after (bot win, early stuck): 21 26/80 -> 58/23; 24 19/98 -> ~45/64;
+            // 30 50/80 -> ~60/58 (start board all shown, "?" only on incoming ramps); 31 60/0 -> ~73/0 (every "?" shown).
+            // maxArrangements 60 keeps the bake time down; to restore, delete these lines (and re-enable 24's Ease above).
+            Soften(list[20], 50, 70, 25, 1); // 21: first rope level after the intro
+            Soften(list[23], 35, 55, 30, 1); // 24 Hard
+            list[23].maxArrangements = 60;
+            Soften(list[29], 65, 85, 20, 1); // 30 (reset slot, but played as the hardest level)
+            list[29].maxArrangements = 60;
+            Soften(list[30], 55, 75, 25, 1); // 31
+            list[30].revealPercent = 100;
+            list[30].maxArrangements = 60;
 
             // Levels 51–100, generated 2026-11-18 (no reference video). Same 10-level rhythm; the difficulty is capped:
             // no level under 11% bot wins except Super Hard 99, which is tuned like 49 (about 9%). See Band().
