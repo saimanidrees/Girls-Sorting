@@ -202,6 +202,14 @@ namespace RunwaySort.Core
             Soften(list[30], 55, 75, 25, 1); // 31
             list[30].revealPercent = 100;
             list[30].maxArrangements = 60;
+            // Same data, levels 11–19: 14 got 51% of players stuck (46% of wins needed Extra Ramp) and 16 got 38%,
+            // against 4–19% for the rest, Super Hard 19 included (8%). Both now show every model.
+            // Before -> after (bot win, early stuck): 14 46/39 -> 71/12; 16 75/23 -> 81/31 (same start board,
+            // incoming ramps shown; players jammed mid-level as their 11 hidden models arrived).
+            Soften(list[13], 60, 75, 20); // 14 Hard
+            list[13].revealPercent = 100;
+            Soften(list[15], 70, 90, 20); // 16
+            list[15].revealPercent = 100;
 
             // Levels 51–100, generated 2026-11-18 (no reference video). Same 10-level rhythm; the difficulty is capped:
             // no level under 11% bot wins except Super Hard 99, which is tuned like 49 (about 9%). See Band().

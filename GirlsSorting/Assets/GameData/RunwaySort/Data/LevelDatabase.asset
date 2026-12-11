@@ -1230,16 +1230,29 @@ MonoBehaviour:
     goal: 8
     colors: 0102060704090803
     startRamps:
-    - door: 6
+    - door: 1
       lockType: 0
       lockColor: 0
       lockCount: 0
       models:
+      - color: 1
+        covered: 0
+      - color: 1
+        covered: 0
       - color: 6
         covered: 0
-      - color: 9
+      - color: 1
         covered: 0
-      - color: 3
+    - door: 2
+      lockType: 0
+      lockColor: 0
+      lockCount: 0
+      models:
+      - color: 7
+        covered: 0
+      - color: 4
+        covered: 0
+      - color: 9
         covered: 0
       - color: 2
         covered: 0
@@ -1250,11 +1263,61 @@ MonoBehaviour:
       models:
       - color: 9
         covered: 0
-      - color: 3
+      - color: 9
+        covered: 0
+      - color: 7
+        covered: 0
+      - color: 2
+        covered: 0
+    - door: 7
+      lockType: 0
+      lockColor: 0
+      lockCount: 0
+      models:
+      - color: 1
+        covered: 0
+      - color: 9
+        covered: 0
+      - color: 2
+        covered: 0
+      - color: 7
+        covered: 0
+    - door: 0
+      lockType: 0
+      lockColor: 0
+      lockCount: 0
+      models: []
+    - door: 0
+      lockType: 0
+      lockColor: 0
+      lockCount: 0
+      models: []
+    queue:
+    - door: 6
+      lockType: 0
+      lockColor: 0
+      lockCount: 0
+      models:
+      - color: 6
         covered: 0
       - color: 8
         covered: 0
+      - color: 6
+        covered: 0
       - color: 2
+        covered: 0
+    - door: 4
+      lockType: 0
+      lockColor: 0
+      lockCount: 0
+      models:
+      - color: 4
+        covered: 0
+      - color: 3
+        covered: 0
+      - color: 3
+        covered: 0
+      - color: 7
         covered: 0
     - door: 8
       lockType: 0
@@ -1282,77 +1345,14 @@ MonoBehaviour:
         covered: 0
       - color: 3
         covered: 0
-    - door: 0
-      lockType: 0
-      lockColor: 0
-      lockCount: 0
-      models: []
-    - door: 0
-      lockType: 0
-      lockColor: 0
-      lockCount: 0
-      models: []
-    queue:
-    - door: 1
-      lockType: 0
-      lockColor: 0
-      lockCount: 0
-      models:
-      - color: 1
-        covered: 0
-      - color: 7
-        covered: 1
-      - color: 4
-        covered: 1
-      - color: 1
-        covered: 0
-    - door: 2
-      lockType: 0
-      lockColor: 0
-      lockCount: 0
-      models:
-      - color: 7
-        covered: 0
-      - color: 6
-        covered: 1
-      - color: 6
-        covered: 1
-      - color: 2
-        covered: 0
-    - door: 4
-      lockType: 0
-      lockColor: 0
-      lockCount: 0
-      models:
-      - color: 4
-        covered: 0
-      - color: 1
-        covered: 1
-      - color: 9
-        covered: 1
-      - color: 7
-        covered: 0
-    - door: 7
-      lockType: 0
-      lockColor: 0
-      lockCount: 0
-      models:
-      - color: 1
-        covered: 0
-      - color: 9
-        covered: 0
-      - color: 2
-        covered: 0
-      - color: 7
-        covered: 0
     note: Reference level 13 (10 bottles) (moved from level 13)
-    solutionMoves: 31
-    playtestWin: 46
-    playtestEarlyStuck: 39
+    solutionMoves: 27
+    playtestWin: 71
+    playtestEarlyStuck: 12
     tutorialMoves: 
     tutorialTips: []
     generatorTier: 0
-    generatorAttempt: 1842
+    generatorAttempt: 756
   - level: 15
     difficulty: 0
     intro: 0
@@ -1542,11 +1542,11 @@ MonoBehaviour:
       lockCount: 0
       models:
       - color: 7
-        covered: 1
+        covered: 0
       - color: 7
-        covered: 1
+        covered: 0
       - color: 3
-        covered: 1
+        covered: 0
       - color: 2
         covered: 0
     - door: 8
@@ -1568,11 +1568,11 @@ MonoBehaviour:
       lockCount: 0
       models:
       - color: 6
-        covered: 1
+        covered: 0
       - color: 2
-        covered: 1
+        covered: 0
       - color: 9
-        covered: 1
+        covered: 0
       - color: 9
         covered: 0
     - door: 7
@@ -1581,9 +1581,9 @@ MonoBehaviour:
       lockCount: 0
       models:
       - color: 8
-        covered: 1
+        covered: 0
       - color: 8
-        covered: 1
+        covered: 0
       - color: 7
         covered: 0
     - door: 9
@@ -1592,17 +1592,17 @@ MonoBehaviour:
       lockCount: 0
       models:
       - color: 9
-        covered: 1
+        covered: 0
       - color: 6
-        covered: 1
+        covered: 0
       - color: 6
-        covered: 1
+        covered: 0
       - color: 8
         covered: 0
     note: Reference level 16 (10 bottles)
-    solutionMoves: 28
-    playtestWin: 75
-    playtestEarlyStuck: 23
+    solutionMoves: 23
+    playtestWin: 81
+    playtestEarlyStuck: 31
     tutorialMoves: 
     tutorialTips: []
     generatorTier: 0
