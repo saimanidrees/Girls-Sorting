@@ -44,6 +44,8 @@ namespace RunwaySort
         public int internetCheckFirst = 5;
         [Tooltip("After the first check, every this many won levels need an internet connection again, on any day. 0 = no more checks. Remote Config 'internet_check_every' overrides it.")]
         public int internetCheckEvery = 5;
+        [Tooltip("Once the first check is passed, the internet is checked again every this many seconds, and the No Internet card shows at once when it is gone. 0 = no timed checks. Remote Config 'internet_recheck_seconds' overrides it.")]
+        public int internetRecheckSeconds = 60;
         [Tooltip("Optional icon for the No Internet card.")]
         public Sprite noInternetIcon;
         [Tooltip("Optional icon for the Ads Blocked card (Remote Config 'adblock_check_enabled', off by default).")]
@@ -97,9 +99,9 @@ namespace RunwaySort
         bool _internetCheckNow;
         bool _internetManualRetry;
         static string ConnectivityUrl = "https://clients3.google.com/generate_204"; // answers 204 only when the internet really works (not const: tests point it elsewhere)
-        // Ad servers that ad blockers and ad-blocking DNS cut off (Google for AdMob, AppLovin for MAX). Ads count as
-        // blocked only when none of them resolves to a real address.
-        static string[] AdServerHosts = { "googleads.g.doubleclick.net", "ms.applovin.com" };
+        // Ad servers that ad blockers and ad-blocking DNS cut off (Google for AdMob, AppLovin for MAX; MAX loads its ads
+        // from ms.applvn.com). Ads count as blocked as soon as any one of them does not resolve to a real address.
+        static string[] AdServerHosts = { "googleads.g.doubleclick.net", "ms.applovin.com", "ms.applvn.com" };
 
         enum Access { Ok, Offline, AdsBlocked }
         float _levelStartTime;
@@ -148,6 +150,8 @@ namespace RunwaySort
             if (debugStartLevel > 0 && (Application.isEditor || Debug.isDebugBuild)) level = debugStartLevel;
             hud.SetCoins(_progress.coins, false);
             BeginLevel(level);
+            CheckPendingCheckpoint();
+            StartCoroutine(InternetRecheckLoop());
 
             if (!_gameplayReadySent)
             {
@@ -658,16 +662,72 @@ namespace RunwaySort
         {
             // At the checkpoints the show only goes on with an internet connection: the first once level
             // internet_check_first_level is won after install, then every internet_check_every won levels.
-            if (_level != null && !_waitingForInternet && (InternetGate.Enabled || InternetGate.AdsCheckEnabled)
-                && InternetGate.IsDue(_level.level, _progress.internetCheckedLevel, InternetGate.FirstLevel(internetCheckFirst), InternetGate.Every(internetCheckEvery)))
+            if (_level != null && !_waitingForInternet && CheckpointDue(_level.level))
             {
-                // Saved before the check: a player who quits at the card is not asked again until the next checkpoint.
-                _progress.internetCheckedLevel = _level.level;
-                SaveService.Save(_progress);
-                StartCoroutine(RequireInternet(ContinueNextShow));
+                // Saved only once the check passes: a player who quits at the card (or closes the app) is asked again
+                // at the next launch, see CheckPendingCheckpoint.
+                int checkpoint = _level.level;
+                StartCoroutine(RequireInternet(() => { MarkCheckpointPassed(checkpoint); ContinueNextShow(); }));
                 return;
             }
             ContinueNextShow();
+        }
+
+        bool CheckpointDue(int wonLevel)
+        {
+            return (InternetGate.Enabled || InternetGate.AdsCheckEnabled)
+                && InternetGate.IsDue(wonLevel, _progress.internetCheckedLevel, InternetGate.FirstLevel(internetCheckFirst), InternetGate.Every(internetCheckEvery));
+        }
+
+        void MarkCheckpointPassed(int wonLevel)
+        {
+            _progress.internetCheckedLevel = Mathf.Max(_progress.internetCheckedLevel, wonLevel);
+            SaveService.Save(_progress);
+        }
+
+        /// <summary>
+        /// At launch: the last won level brought a checkpoint the player never got through (quit at the No Internet or
+        /// Ads Blocked card, or closed the app while it was up). The card comes back over the current level, which
+        /// waits behind it, so closing and reopening the app no longer skips a checkpoint.
+        /// </summary>
+        void CheckPendingCheckpoint()
+        {
+            if (_level == null || _waitingForInternet) return;
+            int lastWon = _progress.level - 1;
+            if (lastWon <= 0 || !CheckpointDue(lastWon)) return;
+            StartCoroutine(RequireInternet(() => MarkCheckpointPassed(lastWon)));
+        }
+
+        /// <summary>
+        /// After the first checkpoint is passed, the internet (and, with the ads check on, the ad servers) is checked
+        /// every internet_recheck_seconds while the game is in front. When it is gone, the No Internet / Ads Blocked
+        /// card shows at once, over the level, and stays until the player is back online. The count waits while
+        /// another card or popup is up.
+        /// </summary>
+        IEnumerator InternetRecheckLoop()
+        {
+            float waited = 0f;
+            while (true)
+            {
+                yield return null;
+                int every = InternetGate.RecheckSeconds(internetRecheckSeconds);
+                bool on = every > 0 && _level != null && _progress.internetCheckedLevel > 0
+                    && (InternetGate.Enabled || InternetGate.AdsCheckEnabled);
+                if (!on || _waitingForInternet || popup.IsOpen)
+                {
+                    waited = 0f;
+                    continue;
+                }
+                waited += Time.unscaledDeltaTime;
+                if (waited < every) continue;
+                waited = 0f;
+
+                Access access = Access.Ok;
+                yield return CheckAccess(r => access = r);
+                // Checked again inside RequireInternet before the card shows, so a one-off failure doesn't bring it up.
+                if (access != Access.Ok && !_waitingForInternet && _level != null)
+                    yield return RequireInternet(() => { });
+            }
         }
 
         void ContinueNextShow()
@@ -724,31 +784,37 @@ namespace RunwaySort
         float _cardSince;
 
         /// <summary>
-        /// Ad servers: blocked when none of them resolves to a real address. Ad blockers (Private DNS such as AdGuard,
-        /// blocking VPNs) answer 0.0.0.0, 127.0.0.1 or nothing. This asks the system resolver, which forgets the old
-        /// answers as soon as Private DNS is switched off; UnityWebRequest keeps its own DNS cache, so a check through it
-        /// would still see the blocked answer for a while after the player turned the blocker off.
+        /// Ad servers: blocked when any of them does not resolve to a real address (a blocklist may cut off AppLovin but
+        /// not Google, or the other way round, and either leaves the player without ads). Ad blockers (Private DNS such
+        /// as AdGuard, blocking VPNs) answer 0.0.0.0, 127.0.0.1 or nothing. All hosts are looked up at once, so the
+        /// check takes at most 5 seconds. This asks the system resolver, which forgets the old answers as soon as
+        /// Private DNS is switched off; UnityWebRequest keeps its own DNS cache, so a check through it would still see
+        /// the blocked answer for a while after the player turned the blocker off.
         /// </summary>
         IEnumerator CheckAdServers(Action<bool> done)
         {
-            foreach (string host in AdServerHosts)
+            var lookups = new System.Threading.Tasks.Task<System.Net.IPAddress[]>[AdServerHosts.Length];
+            for (int i = 0; i < AdServerHosts.Length; i++)
             {
-                System.Threading.Tasks.Task<System.Net.IPAddress[]> lookup;
-                try { lookup = System.Net.Dns.GetHostAddressesAsync(host); }
-                catch (Exception) { continue; } // a host that cannot even be looked up counts as blocked
-                float timeout = 5f;
-                while (!lookup.IsCompleted && timeout > 0f)
+                try { lookups[i] = System.Net.Dns.GetHostAddressesAsync(AdServerHosts[i]); }
+                catch (Exception) { done(false); yield break; } // a host that cannot even be looked up counts as blocked
+            }
+            float timeout = 5f;
+            while (timeout > 0f && !Array.TrueForAll(lookups, l => l.IsCompleted))
+            {
+                timeout -= Time.unscaledDeltaTime;
+                yield return null;
+            }
+            foreach (var lookup in lookups)
+            {
+                // not answered in time, failed, or answered with a blocking address: blocked
+                if (lookup.Status != System.Threading.Tasks.TaskStatus.RanToCompletion || !HasRealAddress(lookup.Result))
                 {
-                    timeout -= Time.unscaledDeltaTime;
-                    yield return null;
-                }
-                if (lookup.Status == System.Threading.Tasks.TaskStatus.RanToCompletion && HasRealAddress(lookup.Result))
-                {
-                    done(true);
+                    done(false);
                     yield break;
                 }
             }
-            done(false);
+            done(true);
         }
 
         static bool HasRealAddress(System.Net.IPAddress[] addresses)

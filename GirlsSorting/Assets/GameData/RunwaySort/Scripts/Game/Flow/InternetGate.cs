@@ -11,7 +11,8 @@ namespace RunwaySort
     ///   this level is won. Used only once per install: after that first checkpoint it no longer matters;
     /// - "internet_check_every" (<see cref="EveryProvider"/>): every later checkpoint comes this many won levels after
     ///   the previous one, on any day.
-    /// The levels where checkpoints happened are saved (PlayerProgress.internetCheckedLevel), see <see cref="IsDue"/>.
+    /// The last checkpoint the player got through online is saved (PlayerProgress.internetCheckedLevel), see <see cref="IsDue"/>;
+    /// one left at the card (Quit, or the app closed) is asked again at the next launch.
     /// At the same checkpoints the game can also ask for the ad servers to be reachable (players with an ad blocker or
     /// an ad-blocking Private DNS have internet but no ads). Off by default: the bridge plugs in
     /// <see cref="AdsCheckProvider"/> to read Remote Config "adblock_check_enabled" and to skip players who bought No Ads.
@@ -24,6 +25,9 @@ namespace RunwaySort
         public static Func<int?> FirstLevelProvider;
         /// <summary>Remote gap between later checkpoints, or null when there is no remote value (use the default).</summary>
         public static Func<int?> EveryProvider;
+        /// <summary>Remote seconds between the timed internet checks after the first checkpoint, or null when there is
+        /// no remote value (use the default).</summary>
+        public static Func<int?> RecheckSecondsProvider;
 
         public static bool Enabled
         {
@@ -48,6 +52,10 @@ namespace RunwaySort
 
         /// <summary>How many won levels after the previous checkpoint the next one comes (0 = no more after the first).</summary>
         public static int Every(int fallback) { return Read(EveryProvider, fallback); }
+
+        /// <summary>Once the first checkpoint is passed, the internet is checked again every this many seconds and the
+        /// card shows at once when it is gone (0 = no timed checks).</summary>
+        public static int RecheckSeconds(int fallback) { return Read(RecheckSecondsProvider, fallback); }
 
         static int Read(Func<int?> provider, int fallback)
         {

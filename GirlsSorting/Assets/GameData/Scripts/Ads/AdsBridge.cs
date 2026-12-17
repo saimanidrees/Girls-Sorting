@@ -19,6 +19,8 @@ using UnityEngine;
 /// - the launch App Open ad may only show during the splash window: when it closes, the launch ad is switched off;
 /// - Remote Config 'internet_check_first_level' and 'internet_check_every' (default 5 and 5, see RunwaySort.InternetGate):
 ///   the level whose win brings the first No Internet checkpoint after install, then the gap between later ones;
+/// - Remote Config 'internet_recheck_seconds' (default 60, 0 = off): after the first checkpoint, the internet is checked
+///   again every this many seconds and the No Internet card shows at once when it is gone;
 /// - Remote Config 'adblock_check_enabled' (default false) turns on the Ads Blocked card at the internet checkpoints,
 ///   never for players who bought No Ads;
 /// - when the No Internet or Ads Blocked card closes, the ads that are not loaded are requested at once.
@@ -79,6 +81,7 @@ public class AdsBridge : MonoBehaviour
         InternetGate.AdsCheckProvider = AdsCheckEnabled;
         InternetGate.FirstLevelProvider = InternetCheckFirstLevel;
         InternetGate.EveryProvider = InternetCheckEvery;
+        InternetGate.RecheckSecondsProvider = InternetRecheckSeconds;
     }
 
     private void OnDisable()
@@ -102,6 +105,7 @@ public class AdsBridge : MonoBehaviour
         InternetGate.AdsCheckProvider = null;
         InternetGate.FirstLevelProvider = null;
         InternetGate.EveryProvider = null;
+        InternetGate.RecheckSecondsProvider = null;
     }
 
     private void OnGameLaunched(bool firstLaunch, int savedLevel)
@@ -284,6 +288,10 @@ public class AdsBridge : MonoBehaviour
     /// <summary>Remote Config "internet_check_every": won levels between later internet checkpoints. Null when not
     /// set remotely (the game's default, 5, applies).</summary>
     private static int? InternetCheckEvery() { return RemoteInt("internet_check_every"); }
+
+    /// <summary>Remote Config "internet_recheck_seconds": seconds between the timed internet checks after the first
+    /// checkpoint (0 = off). Null when not set remotely (the game's default, 60, applies).</summary>
+    private static int? InternetRecheckSeconds() { return RemoteInt("internet_recheck_seconds"); }
 
     /// <summary>A whole number from Remote Config, or null when it was never fetched, is not set or is not a number.</summary>
     private static int? RemoteInt(string key)
